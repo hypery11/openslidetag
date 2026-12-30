@@ -1,13 +1,9 @@
 # OpenSlideTag
 [繁體中文](README.md)
 
-[![CI workflow](https://img.shields.io/badge/CI-workflow-lightgrey)](.github/workflows/ci.yml)
+[![CI workflow](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml/badge.svg)](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml)
 [![Unreleased](https://img.shields.io/badge/release-unreleased-lightgrey)](CHANGELOG.md)
 [![Software license MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
-
-<!-- Once the repository is on GitHub, replace OWNER/REPO with its path and use this live badge in place of the CI placeholder above.
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
--->
 
 ![OpenSlideTag project preview](assets/social-preview.png)
 

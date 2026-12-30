@@ -1,13 +1,9 @@
 # OpenSlideTag
 [English](README.en.md)
 
-[![CI 工作流程](https://img.shields.io/badge/CI-workflow-lightgrey)](.github/workflows/ci.yml)
+[![CI 工作流程](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml/badge.svg)](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml)
 [![尚未發布](https://img.shields.io/badge/release-unreleased-lightgrey)](CHANGELOG.md)
 [![軟體授權 MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
-
-<!-- GitHub 倉庫建立後，把 OWNER/REPO 換成實際路徑，並用下列動態徽章取代上方 CI 占位。
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
--->
 
 ![OpenSlideTag 社群預覽圖](assets/social-preview.png)
 
