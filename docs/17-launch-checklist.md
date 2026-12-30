@@ -16,10 +16,10 @@ node --check web/app.js
 node --check web/server.mjs
 ```
 
-## 2. 建立 GitHub 倉庫
+## 2. 建立 GitHub 倉庫（已完成：hypery11/openslidetag，2026-12-30）
 
-- [ ] 倉庫名建議 `openslidetag`，公開（Public），不要自動產生 README（本專案已有）。
-- [ ] 本機初始化並推上：
+- [x] 倉庫名建議 `openslidetag`，公開（Public），不要自動產生 README（本專案已有）。
+- [x] 本機初始化並推上：
 
 ```sh
 git init -b main
@@ -30,24 +30,24 @@ git remote add origin git@github.com:<OWNER>/openslidetag.git
 git push -u origin main
 ```
 
-- [ ] 把 README 徽章註解裡的 `OWNER/REPO` 換成實際路徑，啟用動態 CI 徽章。
+- [x] 把 README 徽章註解裡的 `OWNER/REPO` 換成實際路徑，啟用動態 CI 徽章。
 
-## 3. 開 GitHub Pages
+## 3. 開 GitHub Pages（已完成：https://hypery11.github.io/openslidetag/）
 
-- [ ] Settings → Pages → Build and deployment → Source 選 **GitHub Actions**。
-- [ ] Actions → Deploy web to GitHub Pages → Run workflow（或推一次 `web/` 變更）。
-- [ ] 開部署給的 https 網址：未連裝置時先按「六色塊」確認預覽正常，
+- [x] Settings → Pages → Build and deployment → Source 選 **GitHub Actions**。
+- [x] Actions → Deploy web to GitHub Pages → Run workflow（或推一次 `web/` 變更）。
+- [x] 開部署給的 https 網址：未連裝置時先按「六色塊」確認預覽正常，
       再用 Android Chrome 或桌機 Chrome 連實機傳一張到可覆寫槽位驗證。
 
 ## 4. 社群設定
 
 - [ ] Settings → General → Social preview 上傳 `assets/social-preview.png`（1280×640）。
-- [ ] About 區塊：填一句話描述、加上 Pages 網址、topics 建議
+- [x] About 區塊：填一句話描述、加上 Pages 網址、topics 建議
       `e-ink`、`web-bluetooth`、`esp32`（打樣後）、`findmy-alternative`、`keychain`。
-- [ ] 開 Issues 與 Discussions；模板已在 `.github/ISSUE_TEMPLATE/`。
+- [x] 開 Issues 與 Discussions；模板已在 `.github/ISSUE_TEMPLATE/`。
 - [ ] 在 README 的「目前進度」保持誠實：未取得 Find My / Find Hub 認證就不要宣稱支援。
 
-## 5. 發第一版
+## 5. 發第一版（已完成：v0.1.0）
 
-- [ ] CHANGELOG 把 Unreleased 段落整理成 `v0.1.0`，打 tag 並發 Release。
-- [ ] Release 附註附上：網頁控制台連結、已知限制、實機驗證範圍（STK01）。
+- [x] CHANGELOG 把 Unreleased 段落整理成 `v0.1.0`，打 tag 並發 Release。
+- [x] Release 附註附上：網頁控制台連結、已知限制、實機驗證範圍（STK01）。
