@@ -1,0 +1,35 @@
+name: 實機驗證
+description: 補充面板、電流、硬體版本或 BLE 互通的實測結果。
+title: "[Hardware] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        僅分享自己擁有或獲授權測試的裝置資料。請勿附上完整掃描紀錄、原廠韌體、APK 或個人資料。
+        若發現安全問題，請依專案根目錄的 **SECURITY.md** 私下通報。
+  - type: input
+    id: device
+    attributes:
+      label: 測試對象
+      description: 請填產品型號、電路板版本或韌體版本，省略序號與裝置識別碼。
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: 方法與條件
+      description: 寫下測試項目、工具版本、操作步驟及相關條件。可對照 docs/11-test-plan.md 的項目編號。
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: 實際觀察
+      description: 記錄可重現的現象、量測值、單位和次數。若附照片，請先移除個資與定位資訊。
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: 推論與待確認事項
+      description: 請把推測和直接量測的結果分開，並指出可能需要更新的文件章節。

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSlideTag 網頁控制台</title>
+<meta name="description" content="OpenSlideTag web console — control your e-ink SlideTag from Chrome via Web Bluetooth. No app to install.">
+<meta property="og:title" content="OpenSlideTag Web Console">
+<meta property="og:description" content="Browser-direct control for your e-ink SlideTag: upload images, manage slots, ring to find. No app to install.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="social-preview.png">
+<meta name="theme-color" content="#e8a100">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>OpenSlideTag</h1>
+    <p class="sub" data-i18n="tagline">網頁控制台 — 不用裝 App，用 Chrome 的 Web Bluetooth 直接控制你的 SlideTag。</p>
+  </div>
+  <div class="conn">
+    <button id="btnConnect" class="primary" data-i18n="connect">連線到 SlideTag</button>
+    <button id="btnDisconnect" disabled data-i18n="disconnect">斷線</button>
+    <button id="btnLang" type="button">EN</button>
+    <span id="connState" class="state" data-i18n="notConnected">未連線</span>
+  </div>
+</header>
+
+<p class="hint" data-i18n="hintBar">使用前先按一下 SlideTag 背面按鈕喚醒它，並把手機藍牙關掉避免搶連。需要 Chrome / Edge（桌機或 Android），網址要是 localhost 或 https。</p>
+
+<main>
+  <section class="panel">
+    <h2 data-i18n="hUpload">傳圖</h2>
+    <label class="row">圖片檔案
+      <input id="fileInput" type="file" accept="image/*" multiple>
+    </label>
+    <div class="row">
+      <label>槽位
+        <select id="slotSelect"></select>
+      </label>
+      <label>模式
+        <select id="modeSelect">
+          <option value="2" selected>相簿（存下並顯示）</option>
+          <option value="1">App 顯示</option>
+          <option value="3">輪播</option>
+          <option value="5">倒數（需目標時間）</option>
+        </select>
+      </label>
+      <label>輪播間隔
+        <select id="intervalSelect">
+          <option value="0">未設定</option>
+          <option value="1">間隔 1</option>
+          <option value="2">間隔 2</option>
+          <option value="3">間隔 3</option>
+        </select>
+      </label>
+    </div>
+    <div id="slotTiles" class="tiles" aria-label="槽位選擇"></div>
+    <label class="row">倒數目標時間
+      <input id="targetInput" type="datetime-local">
+    </label>
+    <label class="row check">
+      <input id="ditherCheck" type="checkbox" checked> 抖色（照片建議開；文字/線條圖關掉）
+    </label>
+    <label class="row">傳輸速度
+      <select id="paceSelect">
+        <option value="30">穩健（30 ms）</option>
+        <option value="8" selected>快速（8 ms）</option>
+        <option value="3">極速（3 ms，實驗：實測會掉包）</option>
+      </select>
+    </label>
+    <div class="row">
+      <button id="btnPreview" disabled data-i18n="btnPreview">轉成六色預覽</button>
+      <button id="btnUpload" class="primary" disabled data-i18n="btnUpload">上傳到裝置</button>
+      <button id="btnBatch" disabled data-i18n="btnBatch">批次上傳（多張）</button>
+    </div>
+    <progress id="upProgress" value="0" max="100" hidden></progress>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="hQuick">快速產生</h2>
+    <div class="row wrap">
+      <button data-pattern="sixcolor" data-i18n="pSix">六色塊</button>
+      <button data-pattern="stripes_v" data-i18n="pV">紅直條</button>
+      <button data-pattern="stripes_h" data-i18n="pH">藍橫條</button>
+      <button data-pattern="checker" data-i18n="pCheck">黑白棋盤</button>
+    </div>
+    <h3 data-i18n="hCard">文字卡</h3>
+    <label class="row">標題 <input id="cardTitle" type="text" value="OPENSLIDETAG"></label>
+    <label class="row">第一行 <input id="cardLine1" type="text" value="Name: Demo User"></label>
+    <label class="row">第二行 <input id="cardLine2" type="text" value="Tel: 09XX-XXX-XXX"></label>
+    <label class="row">第三行 <input id="cardLine3" type="text" value="Mail: demo@example.com"></label>
+    <div class="row">
+      <button id="btnCard" data-i18n="btnCard">產生文字卡預覽</button>
+    </div>
+    <p class="note">產生後按「上傳到裝置」送出，會用目前選的槽位與模式。</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="hPreview">預覽（240 × 240 六色）</h2>
+    <div class="device-frame">
+      <canvas id="previewCanvas" width="240" height="240"></canvas>
+    </div>
+    <p class="note" id="previewInfo">尚未產生預覽。圖片也可以直接拖到預覽框、或在頁面上按貼上（Ctrl/Cmd+V）。</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="hDevice">裝置功能</h2>
+    <div class="row wrap">
+      <button id="btnTimeSync" disabled data-i18n="fTime">時間同步</button>
+      <button id="btnRing" disabled data-i18n="fRing">找裝置（響鈴）</button>
+      <button id="btnRefresh" disabled data-i18n="fRefresh">立即刷新畫面</button>
+      <button id="btnSeq" disabled data-i18n="fSeq">輪播：順序</button>
+      <button id="btnRandom" disabled data-i18n="fRandom">輪播：隨機</button>
+    </div>
+    <div class="row wrap">
+      <button id="btnShowSlot" disabled data-i18n="fShow">顯示目前槽位</button>
+      <button id="btnDeleteSlot" disabled data-i18n="fDelete">刪除目前槽位</button>
+      <button id="btnKeepAwake" disabled data-i18n="fAwakeOff">維持喚醒：關</button>
+      <button id="btnRestart" class="danger" disabled data-i18n="fRestart">重新啟動裝置</button>
+    </div>
+    <p class="note">刪除與重新啟動會先跳確認。維持喚醒會每 45 秒送一次時間同步。</p>
+  </section>
+
+  <section class="panel logPanel">
+    <h2 data-i18n="hLog">紀錄</h2>
+    <ol id="log"></ol>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<footer>
+  <p>OpenSlideTag — 乾淨室相容實作，只用於你自己的裝置。協定出處見專案 docs/04；韌體刷寫不在本頁範圍。</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

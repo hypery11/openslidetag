@@ -1,0 +1,14 @@
+captures/apk/*.apk
+captures/apk/*.zip
+captures/apk/*.bin
+# BLE logs and camera captures may contain device identifiers / private scenes
+captures/ble/
+captures/photos/
+captures/apk/firmware_latest.json
+captures/README.md
+# Decompiled vendor-firmware outputs: local research only, not for publication
+firmware/ghidra/
+__pycache__/
+.venv/
+.playwright-mcp/
+web-check*.png

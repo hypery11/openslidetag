@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 如何私下通報安全漏洞
+    url: https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately
+    about: 請先閱讀專案的 SECURITY.md。此連結是 GitHub 操作說明，請勿在公開 Issue 張貼漏洞細節。

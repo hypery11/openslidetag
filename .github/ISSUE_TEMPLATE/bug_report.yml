@@ -1,0 +1,59 @@
+name: 錯誤回報
+description: 回報控制台、Python 工具、硬體或文件中可重現的問題。
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        若涉及未授權操作、個資外洩或其他安全風險，請依專案根目錄的 **SECURITY.md** 私下通報。
+        公開內容請移除裝置位址、序號、配對資料、位置和私人照片。
+  - type: dropdown
+    id: component
+    attributes:
+      label: 受影響的部分
+      options:
+        - 網頁控制台
+        - Python 工具
+        - BLE 連線或傳圖
+        - 硬體或韌體
+        - 文件
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 測試環境
+      description: 列出相關的專案版本或 commit、作業系統、瀏覽器或 Python 版本。若使用實機，請附型號、韌體版本及配對狀態。
+      placeholder: 例如 macOS、Chrome 版本、STK01、未配對。未知的欄位可註明不明。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重現步驟
+      placeholder: |
+        1. 啟動控制台，尚未連線。
+        2. 在「快速產生」選擇「六色塊」。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 預期結果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 實際結果
+      description: 請描述畫面、錯誤訊息和發生頻率。若有實機，請分別說明程式回應與面板變化。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 已去識別化的紀錄
+      description: 只貼出與問題有關的幾行。請勿上傳完整掃描結果或原始封包。
+      render: text
