@@ -2,7 +2,7 @@
 [English](README.en.md)
 
 [![CI 工作流程](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml/badge.svg)](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml)
-[![尚未發布](https://img.shields.io/badge/release-unreleased-lightgrey)](CHANGELOG.md)
+[![v0.1.0](https://img.shields.io/badge/release-v0.1.0-blue)](CHANGELOG.md)
 [![軟體授權 MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
 
 ![OpenSlideTag 社群預覽圖](assets/social-preview.png)

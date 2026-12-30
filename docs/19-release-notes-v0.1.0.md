@@ -1,6 +1,7 @@
-# OpenSlideTag v0.1.0（發布說明草稿）
+# OpenSlideTag v0.1.0（2026-12-30）
 
-> 這是首版發布說明草稿。正式發版時把日期填上，並同步整理 CHANGELOG。
+首個公開版本。倉庫：https://github.com/hypery11/openslidetag
+網頁控制台：https://hypery11.github.io/openslidetag/
 
 ## 這版有什麼
 
