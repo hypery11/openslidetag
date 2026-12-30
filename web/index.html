@@ -1,141 +1,336 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenSlideTag 網頁控制台</title>
-<meta name="description" content="OpenSlideTag web console — control your e-ink SlideTag from Chrome via Web Bluetooth. No app to install.">
-<meta property="og:title" content="OpenSlideTag Web Console">
-<meta property="og:description" content="Browser-direct control for your e-ink SlideTag: upload images, manage slots, ring to find. No app to install.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="social-preview.png">
-<meta name="theme-color" content="#e8a100">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>OpenSlideTag</title>
+  <meta name="description" content="Design a six-color e-paper slide and send it to your SlideTag using Web Bluetooth.">
+  <meta property="og:title" content="OpenSlideTag Studio">
+  <meta property="og:description" content="Preview and send six-color artwork to your e-paper keychain.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="social-preview.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="prints.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="display.js">
+  <link rel="modulepreload" href="protocol.js">
+  <link rel="modulepreload" href="i18n.js">
+  <script type="module" src="app.js"></script>
 </head>
-<body>
-<header class="topbar">
-  <div>
-    <h1>OpenSlideTag</h1>
-    <p class="sub" data-i18n="tagline">網頁控制台 — 不用裝 App，用 Chrome 的 Web Bluetooth 直接控制你的 SlideTag。</p>
+<body class="booting">
+  <noscript>請開啟 JavaScript 以使用控制台。 Please enable JavaScript to use OpenSlideTag.</noscript>
+  <header class="topbar">
+    <a class="brand" href="#studio" aria-label="OpenSlideTag"><img src="favicon.svg" width="34" height="34" alt="">OpenSlideTag</a>
+    <nav class="main-nav" data-region="navigation">
+      <a href="#studio" aria-current="page"><i data-icon="studio"></i><span data-i18n="studio"></span></a>
+      <a href="#device"><i data-icon="tag"></i><span data-i18n="device"></span></a>
+      <a href="#activity"><i data-icon="history"></i><span data-i18n="activity"></span></a>
+      <span class="nav-marker"></span>
+    </nav>
+    <div class="utilities">
+      <button id="help" class="plain square" data-label="help"><i data-icon="help"></i></button>
+      <div class="language">
+        <button id="btnLang" class="plain" aria-expanded="false" aria-controls="languages" data-label="changeLocale">
+          <i data-icon="globe"></i><span id="langCode"></span><i data-icon="down"></i>
+        </button>
+        <div id="languages" class="language-menu" role="group" data-region="language" hidden>
+          <button data-locale="auto"><span data-i18n="auto"></span><i data-icon="check"></i></button>
+          <button data-locale="zh" lang="zh-Hant">繁體中文<i data-icon="check"></i></button>
+          <button data-locale="en" lang="en">English<i data-icon="check"></i></button>
+        </div>
+      </div>
+      <span class="divider"></span>
+      <button id="btnConnect" class="btn dark"><i data-icon="bluetooth"></i><span data-i18n="connect"></span></button>
+      <button id="btnDisconnect" class="btn outlined" hidden><i data-icon="disconnect"></i><span data-i18n="disconnect"></span></button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace" data-view="studio">
+    <section class="stage" id="stage" data-region="stage">
+      <div class="stage-header">
+        <div class="state" id="connState" role="status"><i></i><span></span></div>
+        <div class="stage-actions">
+          <button id="btnCompare" class="square surface" data-label="compare" aria-pressed="false" disabled><i data-icon="compare"></i></button>
+          <button id="btnRefreshPreview" class="square surface" data-label="refreshPreview"><i data-icon="refresh"></i></button>
+          <button id="btnExpand" class="square surface" data-label="expand" aria-pressed="false"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+
+      <div class="table" id="table">
+        <div class="product preparing" id="product" data-shell="graphite">
+          <div class="cast"></div>
+          <div class="pose">
+            <div class="tag" id="tag">
+              <div class="edge" aria-hidden="true"></div>
+              <div class="tag-face front">
+                <div class="eyelet"></div>
+                <div class="mount">
+                  <div class="screen">
+                    <canvas id="previewCanvas" width="240" height="240" role="img" data-region="preview"></canvas>
+                    <canvas id="inkCanvas" width="240" height="240" aria-hidden="true"></canvas>
+                    <input id="compareRange" type="range" min="0" max="100" value="50" data-region="compareRatio" hidden>
+                    <div class="seam" aria-hidden="true"><i data-icon="resize"></i></div>
+                  </div>
+                </div>
+                <div class="pad-print" aria-hidden="true">
+                  <b>OpenSlideTag</b>
+                  <span class="bars"><i></i><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <div class="tag-face back" aria-hidden="true">
+                <div class="eyelet"></div>
+                <div class="battery"><div></div></div>
+                <div class="key"></div>
+                <div class="grille"></div>
+                <span class="engrave">OpenSlideTag</span>
+              </div>
+              <div class="keyring" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="ringing" aria-hidden="true"></div>
+        </div>
+        <div id="comparisonLabel" class="comparison-label" hidden></div>
+        <div id="prevNext" hidden>
+          <button id="prev" class="turn turn-prev" data-label="prev"><i data-icon="left"></i></button>
+          <button id="next" class="turn turn-next" data-label="next"><i data-icon="right"></i></button>
+        </div>
+      </div>
+
+      <div class="dock">
+        <div class="finishes" role="group" data-region="shell">
+          <button data-finish="graphite" data-label="graphite" aria-pressed="true"><span></span></button>
+          <button data-finish="ivory" data-label="ivory" aria-pressed="false"><span></span></button>
+          <button data-finish="sunshine" data-label="sunshine" aria-pressed="false"><span></span></button>
+          <button data-finish="cherry" data-label="cherry" aria-pressed="false"><span></span></button>
+        </div>
+        <span class="divider"></span>
+        <button id="btnFlip" class="flip-button" data-label="flip" aria-pressed="false"><i data-icon="flip"></i></button>
+        <span class="divider play-divider"></span>
+        <button id="btnPlay" class="slideshow" aria-pressed="false"><i data-icon="play"></i><span data-i18n="play"></span></button>
+      </div>
+      <div class="stage-footer">
+        <div class="specs">
+          <span class="palette" role="img" data-region="sixInk"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="divider"></span>
+          <span>240 × 240 px</span><i class="spec-dot"></i><span>1.54″ E Ink</span>
+        </div>
+        <button id="btnDownload" class="download"><i data-icon="download"></i><span data-i18n="download"></span></button>
+      </div>
+      <div class="drop-overlay" hidden><i data-icon="upload"></i><span data-i18n="dropNow"></span></div>
+    </section>
+
+    <div class="inspector" id="inspector">
+      <section class="view" id="studio" aria-labelledby="editorTitle">
+        <div class="section-heading">
+          <button id="peek" data-label="expand">
+            <canvas id="peekCanvas" width="240" height="240" aria-hidden="true"></canvas>
+            <i data-icon="expand"></i>
+          </button>
+          <h1 id="editorTitle" data-i18n="editor"></h1>
+          <button id="btnReset" class="plain square" data-label="reset"><i data-icon="undo"></i></button>
+        </div>
+        <div class="segmented sources" role="tablist" data-region="contentType">
+          <button id="tab-image" role="tab" data-source="image" aria-controls="source-image" aria-selected="true"><i data-icon="image"></i><span data-i18n="image"></span></button>
+          <button id="tab-text" role="tab" data-source="text" aria-controls="source-text" aria-selected="false"><i data-icon="text"></i><span data-i18n="text"></span></button>
+          <button id="tab-pattern" role="tab" data-source="pattern" aria-controls="source-pattern" aria-selected="false"><i data-icon="pattern"></i><span data-i18n="pattern"></span></button>
+        </div>
+
+        <fieldset id="editorFields">
+          <div class="content-panel" id="source-image" role="tabpanel" aria-labelledby="tab-image">
+            <input hidden id="fileInput" type="file" multiple accept="image/*">
+            <button id="dropZone" class="drop-zone" aria-describedby="fileInfo">
+              <span class="upload-icon"><i data-icon="upload"></i></span>
+              <span class="drop-title"><b data-i18n="browse"></b> <span data-i18n="dropHint"></span></span>
+              <span id="fileInfo" data-i18n="formats"></span>
+            </button>
+            <div class="film-title">
+              <h2 data-i18n="samples"></h2>
+              <div class="queue-tools" hidden>
+                <button id="moveEarlier" class="plain square" data-label="earlier"><i data-icon="left"></i></button>
+                <button id="moveLater" class="plain square" data-label="later"><i data-icon="right"></i></button>
+                <button id="removePhoto" class="plain square" data-label="removePhoto"><i data-icon="trash"></i></button>
+              </div>
+              <span class="position" id="position"></span>
+            </div>
+            <div id="film" class="film" role="group" data-region="samples" aria-busy="true"></div>
+            <div id="fileActions" hidden>
+              <button class="text-button" id="showSamples"><i data-icon="stack"></i><span data-i18n="samples"></span></button>
+              <button id="btnPreview" class="text-button"><i data-icon="crop"></i><span data-i18n="crop"></span></button>
+            </div>
+            <div class="toggle-row">
+              <div class="with-hint">
+                <label for="ditherCheck" data-i18n="dither"></label>
+                <button class="hint-button" data-hint="ditherTip" data-label="ditherTip"><i data-icon="info"></i></button>
+              </div>
+              <label class="switch"><input type="checkbox" id="ditherCheck" role="switch" data-region="dither"><span></span></label>
+            </div>
+          </div>
+
+          <div class="content-panel" id="source-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+            <div class="card-styles" role="group" data-region="cardStyle">
+              <button data-card="badge" data-label="badge" aria-pressed="true"><span>Aa</span></button>
+              <button data-card="ticket" data-label="ticket" aria-pressed="false"><span>Aa</span></button>
+              <button data-card="plain" data-label="plain" aria-pressed="false"><span>Aa</span></button>
+            </div>
+            <label class="card-field"><span data-i18n="cardTitle"></span><input type="text" id="cardTitle" maxlength="24" autocomplete="off"></label>
+            <label class="card-field"><span data-i18n="cardLine1"></span><input type="text" id="cardLine1" maxlength="56" autocomplete="off"></label>
+            <label class="card-field"><span data-i18n="cardLine2"></span><input type="text" id="cardLine2" maxlength="56" autocomplete="off"></label>
+            <label class="card-field"><span data-i18n="cardLine3"></span><input type="text" id="cardLine3" maxlength="56" autocomplete="off"></label>
+            <p data-i18n="liveText"></p>
+          </div>
+
+          <div class="content-panel" id="source-pattern" role="tabpanel" aria-labelledby="tab-pattern" hidden>
+            <div class="patterns">
+              <button data-pattern="sixcolor" aria-pressed="true"><canvas aria-hidden="true" width="144" height="84"></canvas><span data-i18n="sixcolor"></span></button>
+              <button data-pattern="stripes_v" aria-pressed="false"><canvas aria-hidden="true" width="144" height="84"></canvas><span data-i18n="stripes_v"></span></button>
+              <button data-pattern="stripes_h" aria-pressed="false"><canvas aria-hidden="true" width="144" height="84"></canvas><span data-i18n="stripes_h"></span></button>
+              <button data-pattern="checker" aria-pressed="false"><canvas aria-hidden="true" width="144" height="84"></canvas><span data-i18n="checker"></span></button>
+            </div>
+            <p data-i18n="patternTip"></p>
+          </div>
+
+          <div class="settings">
+            <div class="fields">
+              <label class="field"><span data-i18n="slot"></span><span class="select"><select id="slotSelect"></select><i data-icon="down"></i></span></label>
+              <label class="field"><span data-i18n="mode"></span><span class="select"><select id="modeSelect"><option value="2" data-i18n="album"></option><option value="1" data-i18n="appMode"></option><option value="3" data-i18n="slides"></option><option value="5" data-i18n="countdown"></option></select><i data-icon="down"></i></span></label>
+            </div>
+            <label class="field" hidden><span data-i18n="interval"></span><span class="select"><select id="intervalSelect"><option value="0" data-i18n="unset"></option><option value="1" data-i18n="interval1"></option><option value="2" data-i18n="interval2"></option><option value="3" data-i18n="interval3"></option></select><i data-icon="down"></i></span></label>
+            <label class="field" id="targetField" hidden>
+              <span data-i18n="target"></span><input id="targetInput" type="datetime-local">
+            </label>
+            <label class="pace">
+              <span><i data-icon="bolt"></i><span data-i18n="pace"></span></span>
+              <span class="select">
+                <select id="paceSelect">
+                  <option value="30" data-i18n="stable"></option>
+                  <option value="8" selected data-i18n="fast"></option>
+                  <option value="3" data-i18n="turbo"></option>
+                </select><i data-icon="down"></i>
+              </span>
+            </label>
+            <p id="paceWarning" class="warning" hidden data-i18n="turboWarning"></p>
+          </div>
+        </fieldset>
+
+        <div class="send-area">
+          <div class="send-buttons">
+            <button id="btnUpload" class="btn primary" disabled><i data-icon="send"></i><span data-i18n="send"></span></button>
+            <button id="btnBatch" class="btn dark" hidden><i data-icon="stack"></i><span data-i18n="batch"></span></button>
+          </div>
+          <div id="previewInfo" class="small" role="status"></div>
+        </div>
+      </section>
+
+      <section class="view" id="device" aria-labelledby="deviceTitle" hidden>
+        <div class="section-heading">
+          <h1 data-i18n="device" id="deviceTitle"></h1>
+          <button id="deviceHelp" class="plain square" data-label="help"><i data-icon="help"></i></button>
+        </div>
+        <div class="device-info">
+          <span class="device-icon"><i data-icon="tag"></i></span>
+          <div><b id="deviceName"></b><p id="deviceInfo"></p></div>
+        </div>
+        <div class="device-cta" id="deviceCta">
+          <button id="deviceConnect" class="btn dark"><i data-icon="bluetooth"></i><span data-i18n="connect"></span></button>
+          <button id="simulate" class="btn outlined"><i data-icon="play"></i><span data-i18n="simulate"></span></button>
+        </div>
+        <fieldset id="commands" disabled>
+          <div class="quick">
+            <button id="btnTimeSync" class="quick-button"><i data-icon="clock"></i><span data-i18n="sync"></span></button>
+            <button id="btnRing" class="quick-button"><i data-icon="bell"></i><span data-i18n="ring"></span></button>
+            <button id="btnRefresh" class="quick-button"><i data-icon="refresh"></i><span data-i18n="refresh"></span></button>
+          </div>
+          <div class="device-slots">
+            <div class="row-title"><h2 data-i18n="slots"></h2><span id="slotLabel"></span></div>
+            <div id="slotTiles" data-region="slots" role="group"></div>
+            <div class="pair"><button id="btnShowSlot" class="btn outlined"><i data-icon="image"></i><span data-i18n="show"></span></button><button id="btnDeleteSlot" class="btn outlined danger"><i data-icon="trash"></i><span data-i18n="delete"></span></button></div>
+          </div>
+          <div class="row-title"><h2 data-i18n="slideOrder"></h2></div>
+          <div class="pair">
+            <button id="btnSeq" class="btn outlined"><i data-icon="order"></i><span data-i18n="sequential"></span></button>
+            <button id="btnRandom" class="btn outlined"><i data-icon="shuffle"></i><span data-i18n="shuffle"></span></button>
+          </div>
+          <div class="setting-list">
+            <button id="btnKeepAwake" class="setting-button" aria-pressed="false"><i data-icon="sun"></i><span data-i18n="awake"></span></button>
+            <button id="btnRestart" class="setting-button danger"><i data-icon="power"></i><span data-i18n="restart"></span></button>
+          </div>
+          <p class="fine" data-i18n="awakeInfo"></p>
+        </fieldset>
+      </section>
+
+      <section class="view" id="activity" aria-labelledby="activityTitle" hidden>
+        <div class="section-heading">
+          <h1 id="activityTitle" data-i18n="activity"></h1>
+          <button id="btnClear" class="plain square" data-label="clear"><i data-icon="trash"></i></button>
+        </div>
+        <div class="segmented filters" role="group" data-region="logFilter">
+          <button data-filter="all" aria-pressed="true" data-i18n="all"></button>
+          <button data-filter="wire" aria-pressed="false" data-i18n="protocol"></button>
+          <button data-filter="error" aria-pressed="false" data-i18n="errors"></button>
+        </div>
+        <p class="fine" data-i18n="logInfo"></p>
+        <ol id="log" aria-live="off"></ol>
+        <div id="emptyLog" hidden><i data-icon="history"></i><span data-i18n="noLog"></span></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="connectDialog" aria-labelledby="connectTitle">
+    <button class="square close" data-dismiss data-label="close"><i data-icon="close"></i></button>
+    <div class="signal"><i data-icon="bluetooth"></i></div>
+    <h2 id="connectTitle" data-i18n="connectTitle"></h2>
+    <p id="connectionTip"></p>
+    <div id="connectionError" class="alert" role="alert" hidden></div>
+    <button id="pair" class="btn primary"><i data-icon="bluetooth"></i><span data-i18n="chooseDevice"></span></button>
+    <button id="tryVirtual" class="btn outlined"><i data-icon="play"></i><span data-i18n="simulate"></span></button>
+    <small data-i18n="localInfo"></small>
+  </dialog>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <button class="square close" data-dismiss data-label="close"><i data-icon="close"></i></button>
+    <h2 id="helpTitle" data-i18n="help"></h2>
+    <div class="steps">
+      <div><i data-icon="image"></i><div><h3 data-i18n="helpImages"></h3><p data-i18n="helpImagesInfo"></p></div></div>
+      <div><i data-icon="play"></i><div><h3 data-i18n="helpSim"></h3><p data-i18n="helpSimInfo"></p></div></div>
+      <div><i data-icon="bluetooth"></i><div><h3 data-i18n="helpPair"></h3><p data-i18n="helpPairInfo"></p></div></div>
+      <div><i data-icon="send"></i><div><h3 data-i18n="helpSend"></h3><p data-i18n="helpSendInfo"></p></div></div>
+    </div>
+    <small data-i18n="cleanRoom"></small>
+    <button class="btn dark" data-dismiss data-i18n="gotIt"></button>
+  </dialog>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <form method="dialog">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <div class="pair">
+        <button value="cancel" class="btn outlined" autofocus data-i18n="cancel"></button>
+        <button value="ok" class="btn primary" id="confirmAction"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cropDialog" aria-labelledby="cropTitle">
+    <button class="square close" data-dismiss data-label="close"><i data-icon="close"></i></button>
+    <h2 id="cropTitle" data-i18n="crop"></h2>
+    <p class="fine" data-i18n="cropTip"></p>
+    <div class="crop-area"><canvas id="cropCanvas" width="720" height="720" tabindex="0" data-region="cropTip"></canvas></div>
+    <div class="crop-tools">
+      <i data-icon="minus"></i><input type="range" id="zoom" min="1" max="4" step=".01" value="1" data-region="zoom"><i data-icon="plus"></i>
+      <button id="rotate" class="square outlined" data-label="rotate"><i data-icon="undo"></i></button>
+    </div>
+    <div class="pair">
+      <button class="btn outlined" id="cropReset" data-i18n="resetCrop"></button>
+      <button id="cropApply" class="btn primary"><i data-icon="check"></i><span data-i18n="applyCrop"></span></button>
+    </div>
+  </dialog>
+
+  <div id="progress" class="transfer" hidden role="status">
+    <i data-icon="send"></i><div><span id="progressLabel"></span><progress id="upProgress" value="0" max="100" data-region="progress"></progress></div>
   </div>
-  <div class="conn">
-    <button id="btnConnect" class="primary" data-i18n="connect">連線到 SlideTag</button>
-    <button id="btnDisconnect" disabled data-i18n="disconnect">斷線</button>
-    <button id="btnLang" type="button">EN</button>
-    <span id="connState" class="state" data-i18n="notConnected">未連線</span>
-  </div>
-</header>
-
-<p class="hint" data-i18n="hintBar">使用前先按一下 SlideTag 背面按鈕喚醒它，並把手機藍牙關掉避免搶連。需要 Chrome / Edge（桌機或 Android），網址要是 localhost 或 https。</p>
-
-<main>
-  <section class="panel">
-    <h2 data-i18n="hUpload">傳圖</h2>
-    <label class="row">圖片檔案
-      <input id="fileInput" type="file" accept="image/*" multiple>
-    </label>
-    <div class="row">
-      <label>槽位
-        <select id="slotSelect"></select>
-      </label>
-      <label>模式
-        <select id="modeSelect">
-          <option value="2" selected>相簿（存下並顯示）</option>
-          <option value="1">App 顯示</option>
-          <option value="3">輪播</option>
-          <option value="5">倒數（需目標時間）</option>
-        </select>
-      </label>
-      <label>輪播間隔
-        <select id="intervalSelect">
-          <option value="0">未設定</option>
-          <option value="1">間隔 1</option>
-          <option value="2">間隔 2</option>
-          <option value="3">間隔 3</option>
-        </select>
-      </label>
-    </div>
-    <div id="slotTiles" class="tiles" aria-label="槽位選擇"></div>
-    <label class="row">倒數目標時間
-      <input id="targetInput" type="datetime-local">
-    </label>
-    <label class="row check">
-      <input id="ditherCheck" type="checkbox" checked> 抖色（照片建議開；文字/線條圖關掉）
-    </label>
-    <label class="row">傳輸速度
-      <select id="paceSelect">
-        <option value="30">穩健（30 ms）</option>
-        <option value="8" selected>快速（8 ms）</option>
-        <option value="3">極速（3 ms，實驗：實測會掉包）</option>
-      </select>
-    </label>
-    <div class="row">
-      <button id="btnPreview" disabled data-i18n="btnPreview">轉成六色預覽</button>
-      <button id="btnUpload" class="primary" disabled data-i18n="btnUpload">上傳到裝置</button>
-      <button id="btnBatch" disabled data-i18n="btnBatch">批次上傳（多張）</button>
-    </div>
-    <progress id="upProgress" value="0" max="100" hidden></progress>
-  </section>
-
-  <section class="panel">
-    <h2 data-i18n="hQuick">快速產生</h2>
-    <div class="row wrap">
-      <button data-pattern="sixcolor" data-i18n="pSix">六色塊</button>
-      <button data-pattern="stripes_v" data-i18n="pV">紅直條</button>
-      <button data-pattern="stripes_h" data-i18n="pH">藍橫條</button>
-      <button data-pattern="checker" data-i18n="pCheck">黑白棋盤</button>
-    </div>
-    <h3 data-i18n="hCard">文字卡</h3>
-    <label class="row">標題 <input id="cardTitle" type="text" value="OPENSLIDETAG"></label>
-    <label class="row">第一行 <input id="cardLine1" type="text" value="Name: Demo User"></label>
-    <label class="row">第二行 <input id="cardLine2" type="text" value="Tel: 09XX-XXX-XXX"></label>
-    <label class="row">第三行 <input id="cardLine3" type="text" value="Mail: demo@example.com"></label>
-    <div class="row">
-      <button id="btnCard" data-i18n="btnCard">產生文字卡預覽</button>
-    </div>
-    <p class="note">產生後按「上傳到裝置」送出，會用目前選的槽位與模式。</p>
-  </section>
-
-  <section class="panel">
-    <h2 data-i18n="hPreview">預覽（240 × 240 六色）</h2>
-    <div class="device-frame">
-      <canvas id="previewCanvas" width="240" height="240"></canvas>
-    </div>
-    <p class="note" id="previewInfo">尚未產生預覽。圖片也可以直接拖到預覽框、或在頁面上按貼上（Ctrl/Cmd+V）。</p>
-  </section>
-
-  <section class="panel">
-    <h2 data-i18n="hDevice">裝置功能</h2>
-    <div class="row wrap">
-      <button id="btnTimeSync" disabled data-i18n="fTime">時間同步</button>
-      <button id="btnRing" disabled data-i18n="fRing">找裝置（響鈴）</button>
-      <button id="btnRefresh" disabled data-i18n="fRefresh">立即刷新畫面</button>
-      <button id="btnSeq" disabled data-i18n="fSeq">輪播：順序</button>
-      <button id="btnRandom" disabled data-i18n="fRandom">輪播：隨機</button>
-    </div>
-    <div class="row wrap">
-      <button id="btnShowSlot" disabled data-i18n="fShow">顯示目前槽位</button>
-      <button id="btnDeleteSlot" disabled data-i18n="fDelete">刪除目前槽位</button>
-      <button id="btnKeepAwake" disabled data-i18n="fAwakeOff">維持喚醒：關</button>
-      <button id="btnRestart" class="danger" disabled data-i18n="fRestart">重新啟動裝置</button>
-    </div>
-    <p class="note">刪除與重新啟動會先跳確認。維持喚醒會每 45 秒送一次時間同步。</p>
-  </section>
-
-  <section class="panel logPanel">
-    <h2 data-i18n="hLog">紀錄</h2>
-    <ol id="log"></ol>
-  </section>
-</main>
-
-<div id="toast" class="toast" hidden></div>
-
-<footer>
-  <p>OpenSlideTag — 乾淨室相容實作，只用於你自己的裝置。協定出處見專案 docs/04；韌體刷寫不在本頁範圍。</p>
-</footer>
-
-<script type="module" src="app.js"></script>
+  <div id="toast" role="status" hidden><i data-icon="check"></i><span></span></div>
+  <div id="tooltip" role="tooltip" hidden></div>
 </body>
 </html>

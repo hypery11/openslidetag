@@ -1,13 +1,13 @@
 {
-  "name": "OpenSlideTag Web Console",
+  "name": "OpenSlideTag Studio",
   "short_name": "OpenSlideTag",
-  "description": "Control your e-ink SlideTag from the browser via Web Bluetooth. No app to install.",
-  "lang": "zh-Hant",
+  "description": "Create and preview six-color e-paper slides. Connect your own tag using Web Bluetooth.",
+  "lang": "en",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#eceee8",
-  "theme_color": "#e8a100",
+  "background_color": "#f2f3f3",
+  "theme_color": "#ffffff",
   "icons": [
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "social-preview.png", "sizes": "1280x640", "type": "image/png", "purpose": "any" }
