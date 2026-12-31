@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>柯達 KODAK SlideTag 怎麼傳照片？免裝 App 的網頁教學 | OpenSlideTag</title>
+  <meta name="description" content="用 Chrome 把照片傳到你的柯達 KODAK SlideTag（STK01）。從裁切、六色預覽到選擇槽位，附藍牙連不上、iPhone 支援與刷新時間說明。">
+  <link rel="canonical" href="https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html">
+  <link rel="alternate" hreflang="en" href="https://hypery11.github.io/openslidetag/kodak-slidetag.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html">
+  <link rel="alternate" hreflang="x-default" href="https://hypery11.github.io/openslidetag/kodak-slidetag.html">
+  <meta property="og:site_name" content="OpenSlideTag">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html">
+  <meta property="og:title" content="柯達 KODAK SlideTag 怎麼傳照片？免裝 App 的網頁教學">
+  <meta property="og:description" content="用 Chrome 把照片傳到你的柯達 KODAK SlideTag（STK01）。從裁切、六色預覽到選擇槽位，附藍牙連不上、iPhone 支援與刷新時間說明。">
+  <meta property="og:image" content="https://hypery11.github.io/openslidetag/social-preview-zh-hant.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="OpenSlideTag 模擬電子紙鑰匙圈顯示富士山六色預覽。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide/guide.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <a class="guide-home" href="./?lang=zh"><img src="favicon.svg" width="35" height="35" alt="">OpenSlideTag</a>
+    <nav aria-label="教學導覽">
+      <a href="#questions">常見問題</a>
+      <a href="kodak-slidetag.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="intro-copy">
+        <h1>怎麼把照片傳到 <span>KODAK SlideTag？</span></h1>
+        <p>在瀏覽器裁切照片、預覽六色效果，再傳到你的柯達電子紙鑰匙圈（STK01）。OpenSlideTag 免費開源，免裝 App，也不用註冊。</p>
+        <div class="guide-actions">
+          <a class="btn primary" href="./?lang=zh">開啟照片編輯器<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn outlined" href="./?lang=zh&amp;demo=1">試用模擬裝置</a>
+        </div>
+      </div>
+      <figure class="sample">
+        <div class="product">
+          <div class="cast"></div>
+          <div class="pose">
+            <div class="tag-face front">
+              <div class="eyelet"></div>
+              <div class="mount">
+                <div class="screen">
+                  <img width="240" height="240" src="guide/fuji-dither-off.png" alt="六色富士山與湖面倒影，天空為白色。">
+                  <img width="240" height="240" src="guide/fuji-dither-on.png" alt="開啟抖色後，天空出現金色網點，湖面倒影較柔和。">
+                </div>
+              </div>
+              <div class="pad-print" aria-hidden="true">
+                <b>OpenSlideTag</b>
+                <span class="bars"><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="keyring" aria-hidden="true"></div>
+          </div>
+        </div>
+        <figcaption>
+          <label>模擬畫面<span class="divider"></span><input type="checkbox" aria-label="六色抖色" aria-describedby="hint">六色抖色</label>
+          <p id="hint">切換抖色，看看天空和水面倒影有什麼不同。</p>
+        </figcaption>
+      </figure>
+    </div>
+    <section class="instructions" aria-labelledby="steps">
+      <div>
+        <h2 id="steps">傳送第一張照片</h2>
+        <p>實機傳圖需要支援 <a href="https://developer.chrome.com/docs/capabilities/bluetooth">Web Bluetooth</a> 的瀏覽器，例如 Android、macOS、Windows 或 ChromeOS 上的 Chrome。先打開藍牙，把鑰匙圈放在手邊。</p>
+      </div>
+      <ol>
+        <li>
+          <h3>把照片裁成正方形</h3>
+          <p>按「<strong>選擇圖片</strong>」或拖入照片，用「<strong>調整裁切</strong>」取景。瀏覽器會在本機把照片轉成 240 × 240 像素的六色預覽。想保留天空或人像的明暗層次，可以開啟「<strong>六色抖色</strong>」。</p>
+        </li>
+        <li>
+          <h3>喚醒鑰匙圈，再連線</h3>
+          <p>先讓其他 App 中斷與鑰匙圈的連線。按一下背面按鈕喚醒裝置，依序按「<strong>連線裝置</strong>」和「<strong>選擇藍牙裝置</strong>」，在清單裡選自己的裝置。只連線不會改動照片。</p>
+        </li>
+        <li>
+          <h3>選一個可以覆寫的槽位</h3>
+          <p>在「<strong>儲存槽位</strong>」選擇 0–11 其中一格。編輯器只能顯示本次連線已成功傳送的縮圖。<strong>看不到縮圖的槽位也可能存有舊照片。</strong></p>
+        </li>
+        <li>
+          <h3>確認上傳，等電子紙刷新</h3>
+          <p>按「<strong>上傳到裝置</strong>」並確認槽位。傳送時保持分頁在前景，避免鎖定螢幕。資料送完後，電子紙還會閃爍換色，通常需要<a href="https://www.kodak.retopro.co/zh-hant/pages/kodak-slide-tag-support">約 30 秒</a>才會顯示完整畫面。</p>
+        </li>
+      </ol>
+    </section>
+    <section class="instructions" aria-labelledby="questions">
+      <h2 id="questions">傳圖常見問題</h2>
+      <div class="questions">
+        <details>
+          <summary>一定要安裝 KODAK Memory Link 嗎？</summary>
+          <p>只要傳照片，使用支援的瀏覽器就能透過 OpenSlideTag 操作。首次設定、定位功能或原廠 App 的問題，請查看<a href="https://www.kodak.retopro.co/zh-hant/pages/kodak-slide-tag-support">原廠支援說明</a>。</p>
+        </details>
+        <details>
+          <summary>iPhone 的 Safari 可以傳圖嗎？</summary>
+          <p>可以預覽、儲存 PNG 和操作模擬裝置。<a href="https://caniuse.com/web-bluetooth">iOS 的 Safari 不支援 Web Bluetooth</a>，要傳到實機，請改在支援的電腦或 Android 裝置開啟編輯器。</p>
+        </details>
+        <details>
+          <summary>藍牙清單找不到鑰匙圈怎麼辦？</summary>
+          <p>確認其他 App 已斷線、瀏覽器已取得藍牙權限，再按一下背面按鈕喚醒裝置。如果從通訊軟體打開連結，請改用 Chrome 直接開啟 HTTPS 網址。</p>
+        </details>
+        <details>
+          <summary>上傳卡住，要再按一次嗎？</summary>
+          <p>先等實機刷新並檢查畫面。如果照片仍未更新，請重新連線，把「<strong>傳輸速度</strong>」調成「<strong>穩健 · 30 ms</strong>」，先試傳一張。</p>
+        </details>
+        <details>
+          <summary>還沒買鑰匙圈，也能試傳嗎？</summary>
+          <p><a href="./?lang=zh&amp;demo=1">開啟模擬裝置</a>，選張範例，按「<strong>傳送至模擬裝置</strong>」，再到「<strong>裝置管理</strong>」檢視槽位。模擬功能不會呼叫藍牙，照片只留在這個分頁，重新整理就會清除。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>OpenSlideTag 是獨立開源專案，與 Kodak 及 RETO Production 無隸屬關係。請只在自有或獲授權的裝置上操作。</p>
+    <a href="https://github.com/hypery11/openslidetag">GitHub 原始碼</a>
+  </footer>
+</body>
+</html>

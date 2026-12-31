@@ -1,14 +1,39 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>OpenSlideTag</title>
-  <meta name="description" content="Design a six-color e-paper slide and send it to your SlideTag using Web Bluetooth.">
-  <meta property="og:title" content="OpenSlideTag Studio">
-  <meta property="og:description" content="Preview and send six-color artwork to your e-paper keychain.">
+  <title>OpenSlideTag · Upload photos to your KODAK SlideTag</title>
+  <meta name="description" content="Send photos to your KODAK SlideTag (STK01) over Web Bluetooth. Crop and preview six colors in your browser. Try the simulator without a tag, app or account.">
+  <link rel="canonical" href="https://hypery11.github.io/openslidetag/">
+  <meta property="og:site_name" content="OpenSlideTag">
+  <meta property="og:title" content="OpenSlideTag · Upload photos to your KODAK SlideTag">
+  <meta property="og:description" content="Crop a photo, preview it in six colors and send it from a Web Bluetooth browser. Try the simulator without a tag.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="social-preview.png">
+  <meta property="og:url" content="https://hypery11.github.io/openslidetag/">
+  <meta property="og:image" content="https://hypery11.github.io/openslidetag/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="OpenSlideTag showing a six-color preview of Mount Fuji on a simulated e-paper keychain.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "OpenSlideTag",
+      "url": "https://hypery11.github.io/openslidetag/",
+      "image": "https://hypery11.github.io/openslidetag/social-preview.png",
+      "description": "Independent browser editor for sending photos to your KODAK SlideTag (STK01).",
+      "about": { "@type": "Thing", "name": "KODAK SlideTag (STK01)" },
+      "inLanguage": ["en", "zh-Hant"],
+      "isAccessibleForFree": true,
+      "relatedLink": [
+        "https://hypery11.github.io/openslidetag/kodak-slidetag.html",
+        "https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html",
+        "https://github.com/hypery11/openslidetag"
+      ]
+    }
+  </script>
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -17,12 +42,25 @@
   <link rel="modulepreload" href="display.js">
   <link rel="modulepreload" href="protocol.js">
   <link rel="modulepreload" href="i18n.js">
+  <noscript><style>.topbar, .workspace { display: none; }</style></noscript>
   <script type="module" src="app.js"></script>
 </head>
 <body class="booting">
-  <noscript>請開啟 JavaScript 以使用控制台。 Please enable JavaScript to use OpenSlideTag.</noscript>
+  <noscript>
+    <div class="script-note">
+      <h1>OpenSlideTag</h1>
+      <p>Enable JavaScript to edit photos, or read <a href="kodak-slidetag.html">how to upload photos to your KODAK SlideTag</a>.</p>
+      <p lang="zh-Hant">開啟 JavaScript 即可編輯照片，也可以先看<a href="kodak-slidetag-zh-hant.html">柯達 KODAK SlideTag 免 App 傳圖教學</a>。</p>
+    </div>
+  </noscript>
   <header class="topbar">
-    <a class="brand" href="#studio" aria-label="OpenSlideTag"><img src="favicon.svg" width="34" height="34" alt="">OpenSlideTag</a>
+    <div class="identity">
+      <a class="brand" href="#studio"><img src="favicon.svg" width="36" height="36" alt="">OpenSlideTag</a>
+      <a class="model-guide" href="kodak-slidetag.html" data-guide data-label="guideLabel" target="_blank" rel="noopener">
+        <span data-i18n="compatible">For KODAK SlideTag</span>
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </div>
     <nav class="main-nav" data-region="navigation">
       <a href="#studio" aria-current="page"><i data-icon="studio"></i><span data-i18n="studio"></span></a>
       <a href="#device"><i data-icon="tag"></i><span data-i18n="device"></span></a>
@@ -128,7 +166,7 @@
             <canvas id="peekCanvas" width="240" height="240" aria-hidden="true"></canvas>
             <i data-icon="expand"></i>
           </button>
-          <h1 id="editorTitle" data-i18n="editor"></h1>
+          <h1 id="editorTitle" data-i18n="editor">Display editor</h1>
           <button id="btnReset" class="plain square" data-label="reset"><i data-icon="undo"></i></button>
         </div>
         <div class="segmented sources" role="tablist" data-region="contentType">
@@ -297,6 +335,7 @@
       <div><i data-icon="bluetooth"></i><div><h3 data-i18n="helpPair"></h3><p data-i18n="helpPairInfo"></p></div></div>
       <div><i data-icon="send"></i><div><h3 data-i18n="helpSend"></h3><p data-i18n="helpSendInfo"></p></div></div>
     </div>
+    <a class="help-guide" href="kodak-slidetag.html" data-guide data-i18n="guideLabel" target="_blank" rel="noopener">KODAK SlideTag photo guide (opens in a new tab)</a>
     <small data-i18n="cleanRoom"></small>
     <button class="btn dark" data-dismiss data-i18n="gotIt"></button>
   </dialog>

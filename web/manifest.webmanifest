@@ -1,7 +1,7 @@
 {
   "name": "OpenSlideTag Studio",
   "short_name": "OpenSlideTag",
-  "description": "Create and preview six-color e-paper slides. Connect your own tag using Web Bluetooth.",
+  "description": "Preview six-color photos and send them to your KODAK SlideTag (STK01) using Web Bluetooth.",
   "lang": "en",
   "start_url": ".",
   "scope": ".",

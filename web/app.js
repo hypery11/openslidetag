@@ -410,6 +410,11 @@ $("pair").onclick = async () => {
 
 function disconnect(unexpected = false) {
   const wasSim = connection === "virtual";
+  const url = new URL(location.href);
+  if (wasSim && url.searchParams.get("demo") === "1") {
+    url.searchParams.delete("demo");
+    history.replaceState(history.state, "", url);
+  }
   session++;
   pause();
   clearInterval(awakeTimer);
@@ -661,4 +666,6 @@ updateSlots();
 navigate();
 log("ready");
 editor.init();
+// A shared demo opens the local simulator only. Pairing still needs a user gesture.
+if (new URLSearchParams(location.search).get("demo") === "1") simulate();
 document.body.classList.remove("booting");

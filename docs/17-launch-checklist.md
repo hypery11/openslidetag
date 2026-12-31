@@ -36,16 +36,16 @@ git push -u origin main
 
 - [x] Settings → Pages → Build and deployment → Source 選 **GitHub Actions**。
 - [x] Actions → Deploy web to GitHub Pages → Run workflow（或推一次 `web/` 變更）。
-- [x] 開部署給的 https 網址：未連裝置時先按「六色塊」確認預覽正常，
-      再用 Android Chrome 或桌機 Chrome 連實機傳一張到可覆寫槽位驗證。
+- [x] 在[線上工作室](https://hypery11.github.io/openslidetag/)選取範例，確認六色預覽正常。實機測試請挑選可覆寫的槽位。
+- [ ] 在 Google Search Console 確認網站權限、提交[網站地圖](https://hypery11.github.io/openslidetag/sitemap.xml)，再依[品牌搜尋成效檢查方式](20-go-to-market.md)追蹤兩篇教學。
 
 ## 4. 社群設定
 
-- [ ] Settings → General → Social preview 上傳 `assets/social-preview.png`（1280×640）。
-- [x] About 區塊：填一句話描述、加上 Pages 網址、topics 建議
-      `e-ink`、`web-bluetooth`、`esp32`（打樣後）、`findmy-alternative`、`keychain`。
+- [x] 已上傳 `assets/social-preview.png`（1280 × 640），確認 GitHub 公開頁的 `og:image` 與原檔一致。
+- [x] About 已說明可傳圖到使用者的 KODAK SlideTag（STK01），附上 Pages 網址，主題包含
+      `kodak`、`kodak-slidetag`、`slidetag`、`stk01`、`e-ink`、`web-bluetooth`。
 - [x] 開 Issues 與 Discussions；模板已在 `.github/ISSUE_TEMPLATE/`。
-- [ ] 在 README 的「目前進度」保持誠實：未取得 Find My / Find Hub 認證就不要宣稱支援。
+- [x] 兩份 README 均已說明未取得 Find My / Find Hub 認證。
 
 ## 5. 發第一版（已完成：v0.1.0）
 

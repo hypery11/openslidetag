@@ -1,0 +1,121 @@
+/* Use the studio's type, controls and simulated enclosure. The page also
+   works without JavaScript, including the two exported six-color previews. */
+.guide {
+  --measure: min(1120px, 88vw);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.guide-header, .intro, .instructions, .guide footer { width: var(--measure); margin-inline: auto; }
+.guide-header, .guide-home, .guide nav, .guide-actions, .guide .btn, .guide footer, .sample label {
+  display: flex;
+  align-items: center;
+}
+.guide-header, .guide footer { justify-content: space-between; gap: 22px; }
+.guide-header { min-height: 76px; }
+.guide-home { gap: 9px; font-size: 1.25rem; font-weight: 720; letter-spacing: -.035em; }
+.guide nav { gap: 28px; font-size: .9375rem; font-weight: 550; }
+.guide nav a { padding-block: 10px; }
+.guide nav a:hover, .guide footer a, .instructions a { text-decoration: underline; }
+.guide p { color: #51555a; text-wrap: pretty; }
+.guide strong, .instructions a { color: var(--ink); }
+.guide p a:hover, .guide footer a:hover { color: #805400; }
+.intro {
+  display: grid;
+  grid-template-columns: 1.23fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding-block: clamp(48px, 6vw, 86px) 40px;
+  border-top: 1px solid var(--hairline);
+}
+.intro-copy { padding-bottom: 22px; }
+.intro h1 { font-size: clamp(2.5rem, 4.6vw, 3.9rem); line-height: 1.07; font-weight: 730; text-wrap: balance; }
+.intro h1 span { white-space: nowrap; }
+:lang(zh-Hant) .intro h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); line-height: 1.21; letter-spacing: -.01em; }
+:lang(zh-Hant) .intro h1 span { display: block; }
+.intro-copy p { max-width: 47ch; margin-top: 24px; font-size: clamp(1rem, 1.5vw, 1.17rem); }
+.guide-actions { gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.guide .btn { gap: 12px; justify-content: center; min-height: 50px; font-size: .97rem; }
+.guide .btn.primary:hover { background: var(--hover); }
+.guide .btn.outlined:hover { background: var(--soft); }
+.guide .btn:active { transform: translateY(1px); }
+.sample { margin: 0; display: grid; justify-items: center; gap: 48px; padding-top: 12px; }
+.sample .product { font-size: clamp(20px, 2.18vw, 28px); }
+.sample .screen img { display: block; width: 100%; height: 100%; }
+.sample:not(:has(:checked)) img:nth-child(2), .sample:has(:checked) img:first-child { display: none; }
+.sample figcaption { display: grid; justify-items: center; gap: 10px; position: relative; font-size: .83rem; }
+.sample label { cursor: pointer; gap: 10px; font-weight: 550; min-height: 44px; }
+.sample .divider { margin-inline: 4px; height: 15px; }
+.sample input {
+  margin: 0;
+  appearance: none;
+  width: 39px;
+  height: 23px;
+  padding: 3px;
+  background: #797e85;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.sample input::before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  transition: transform .22s var(--ease);
+}
+.sample input:checked { background: var(--ink); }
+.sample input:checked::before { transform: translateX(16px); background: var(--amber); }
+.sample p { text-align: center; font-size: .83rem; margin-top: -10px; }
+.instructions {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.6fr);
+  gap: 8%;
+  padding: clamp(48px, 6vw, 78px) 0;
+  border-top: 1px solid var(--line);
+}
+.instructions h2 { font-size: clamp(1.7rem, 2.5vw, 2rem); font-weight: 670; line-height: 1.2; letter-spacing: -.025em; scroll-margin-top: 2rem; }
+.instructions h2 + p { margin-top: 18px; }
+.instructions ol { list-style-position: outside; padding-left: 2.1em; }
+.instructions li { padding-left: .45em; }
+.instructions li::marker { color: #826000; font-weight: 680; font-variant-numeric: tabular-nums; font-size: 1.16em; }
+.instructions h3 { font-size: 1.18rem; font-weight: 640; line-height: 1.4; }
+.instructions li + li { margin-top: 32px; }
+.instructions li p { margin-top: 7px; }
+.questions { margin-top: -10px; }
+.questions details + details summary { border-top: 1px solid var(--hairline); }
+.questions summary { padding: 14px 0; cursor: pointer; font-size: 1.08rem; font-weight: 610; }
+.questions summary::marker { color: #826000; }
+.questions p { padding-bottom: 22px; }
+.guide footer { font-size: .89rem; padding-block: 30px 44px; border-top: 1px solid var(--line); }
+.guide footer p { max-width: 74ch; }
+.guide footer a { flex-shrink: 0; }
+@media (max-width: 810px) {
+  .intro, .instructions { grid-template-columns: 1fr; gap: 32px; }
+  .intro-copy { padding: 0; }
+  .intro h1, :lang(zh-Hant) .intro h1 { font-size: clamp(1.875rem, 8.15vw, 3.45rem); }
+  .intro-copy p { max-width: 60ch; margin-top: 16px; }
+  .guide-actions { margin-top: 22px; }
+  .sample { padding-top: 28px; gap: 36px; }
+  .sample .product { font-size: clamp(17px, 4.85vw, 24px); }
+  .instructions h2 + p { margin-top: 10px; }
+  .instructions ol { padding-left: 1.75em; }
+  .guide footer { flex-direction: column; align-items: start; gap: 14px; }
+}
+@media (max-width: 520px) {
+  .guide { --measure: calc(100vw - 40px); }
+  .guide-header { min-height: 62px; gap: 6px; }
+  .guide-home { font-size: 1rem; gap: 5px; }
+  .guide-home img { width: 28px; height: 28px; }
+  .guide nav { gap: 18px; font-size: .86rem; }
+  .guide nav a:first-child { display: none; }
+  .intro { padding-block: 36px; }
+  .guide-actions { gap: 8px; }
+  .guide .btn { flex: 1 0 auto; padding-inline: 11px; font-size: .88rem; gap: 6px; }
+  .guide .btn svg { display: none; }
+}
+@media (forced-colors: active) {
+  .sample input { appearance: auto; }
+  .sample input::before { display: none; }
+}

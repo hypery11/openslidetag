@@ -1,6 +1,6 @@
 # 21 OpenSlideTag 發布文案草稿
 
-以下是英文草稿，框外為編輯備註。投稿前由實際參與的作者核對第一人稱敘述。統一使用 OpenSlideTag 作為產品名，型號只用來說明相容性。
+以下是英文草稿，框外為編輯備註。投稿前由實際參與的作者核對第一人稱敘述。產品名一律為 OpenSlideTag。「your KODAK SlideTag (STK01)」指讀者持有的相容裝置。需要操作說明時可附上[英文教學](https://hypery11.github.io/openslidetag/kodak-slidetag.html)、[繁中教學](https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html)或[免實機模擬器](https://hypery11.github.io/openslidetag/?lang=en&demo=1)。
 
 ## 1. Show HN
 
@@ -9,7 +9,7 @@
 ### 標題參考
 
 ```text
-Show HN: OpenSlideTag – Send photos to an e-paper keychain over Web Bluetooth
+Show HN: OpenSlideTag – Send photos to your KODAK SlideTag over Web Bluetooth
 ```
 
 ### 提交網址
@@ -19,7 +19,7 @@ https://hypery11.github.io/openslidetag/
 ### 內文參考（作者首則留言）
 
 ```text
-OpenSlideTag is a Web Bluetooth console that works with your SlideTag (STK01). You can crop a photo, reduce it to six colors and write it to the keychain from a browser tab. There's no companion app to install or account to create.
+OpenSlideTag is a Web Bluetooth console that works with your KODAK SlideTag (STK01). You can crop a photo, reduce it to six colors and write it to the keychain from a browser tab. There's no companion app to install or account to create.
 
 You can try it without a tag. Pick “Fuji sunrise,” toggle Dithering and watch the page count change. To try writing a slide, choose Connect device → Try simulator. The simulator keeps the slides in memory and never touches Bluetooth.
 
@@ -46,13 +46,13 @@ https://github.com/hypery11/openslidetag/blob/main/ROADMAP.md
 ### Tagline
 
 ```text
-Send photos to your e-paper keychain from your browser
+Send photos to your KODAK SlideTag from a browser
 ```
 
 ### Description
 
 ```text
-OpenSlideTag works with your SlideTag (STK01). Crop a photo, preview it in six colors and send it over Web Bluetooth in a supported browser. The editor processes photos locally. No app or account needed. Try the simulator without hardware.
+OpenSlideTag is a free, independent photo editor for your KODAK SlideTag (STK01) e-paper keychain. Crop photos and preview them in six colors right in your browser. Send them over Web Bluetooth or try the simulator without a tag. No app, account or cloud upload needed.
 ```
 
 ### Maker 第一則留言
@@ -79,7 +79,7 @@ https://github.com/hypery11/openslidetag
 ### 1/5
 
 ```text
-1/5 About 1 second to send a photo over Bluetooth. About 30 seconds more for the e-paper to refresh.
+1/5 About 1 second to send a photo to a KODAK SlideTag over Bluetooth. About 30 seconds more for the e-paper to refresh.
 
 In one OpenSlideTag test on a single tag, 28,838 bytes took 1.07 s of BLE transfer time. The tag acknowledged the transfer.
 
@@ -89,11 +89,11 @@ https://github.com/hypery11/openslidetag/blob/main/ROADMAP.md
 ### 2/5
 
 ```text
-2/5 OpenSlideTag is open source and works with your SlideTag (STK01). Crop a photo in your browser and see what survives in six colors. No app or account needed.
+2/5 OpenSlideTag is open source and works with your KODAK SlideTag (STK01). Crop a photo in your browser and see what survives in six colors. No app or account needed.
 
 A real write needs Web Bluetooth. You can try the simulator on its own.
 
-https://hypery11.github.io/openslidetag/
+https://hypery11.github.io/openslidetag/kodak-slidetag.html
 ```
 
 ### 3/5
@@ -122,7 +122,7 @@ Same 240 x 240 pixels. Dithering breaks up solid areas that would otherwise comp
 
 Which version would you carry on your keys? Reply with A or B and the detail that made you choose it.
 
-https://hypery11.github.io/openslidetag/
+https://hypery11.github.io/openslidetag/?lang=en&demo=1
 ```
 
 ## 4. Reddit · r/eink
@@ -132,13 +132,13 @@ https://hypery11.github.io/openslidetag/
 ### 標題
 
 ```text
-White sky or golden dots? Comparing two 240 × 240 previews for six-color e-paper
+White sky or golden dots? Comparing two six-color previews for my KODAK SlideTag
 ```
 
 ### 內文
 
 ```text
-I work on OpenSlideTag, an open-source browser editor that works with your SlideTag (STK01). I'm trying to decide when dithering helps at keychain size. I used an AI assistant to run this browser comparison and help draft the post.
+I work on OpenSlideTag, an open-source browser editor that works with your KODAK SlideTag (STK01). I'm trying to decide when dithering helps at keychain size. I used an AI assistant to run this browser comparison and help draft the post.
 
 The test image is “Fuji sunrise,” one of the built-in samples. Here’s what the encoder produced in Chrome with the same crop and palette.
 
@@ -165,7 +165,7 @@ X 第 4 則及 Reddit 可按下列順序附圖。兩張都由工作室直接匯�
 
 | A · Preview · Dithering off | B · Preview · Dithering on |
 |---|---|
-| ![關閉抖色，白色天空、紅日與藍色富士山](launch/fuji-dither-off.png) | ![開啟抖色，金色點陣天空、紅日與藍色富士山](launch/fuji-dither-on.png) |
+| ![關閉抖色，白色天空、紅日與藍色富士山](../web/guide/fuji-dither-off.png) | ![開啟抖色，金色點陣天空、紅日與藍色富士山](../web/guide/fuji-dither-on.png) |
 | 10,276 bytes · 9 pages | 28,838 bytes · 24 pages |
 
 - **速度**　[單次紀錄](../ROADMAP.md)使用一台裝置、28,838 bytes、24 頁、244 B 分片、8 ms 間隔。1.07 秒只計 BLE 資料傳輸，另有成功回應。電子紙刷新約 30 秒。不要寫成平均值、保證速度或一秒刷完。

@@ -6,7 +6,7 @@
 
 | 產品 | 價格 | 賣點 | 弱點（我們的機會） |
 |---|---:|---|---|
-| Kodak SlideTag（Reto） | $34.99 盲盒 / $279.92 八入 | 品類定義者；Find My+Find Hub；12 張輪播；Amazon/B&H 多次缺貨 | 盲盒不能選款；只能用原廠 App；封閉、不可改、不可自修 |
+| [KODAK SlideTag](https://www.kodak.retopro.co/pages/kodak-slide-tag-support)（RETO） | $34.99 盲盒 / $279.92 八入 | 六色電子紙鑰匙圈，可放 12 張照片 | 原廠說明以 KODAK Memory Link 為主。已有第三方瀏覽器傳圖工具 |
 | PhotoTag（Kickstarter 2025） | 眾籌 ~$40 → 通路 $88-108 | 「全球首款彩色 E Ink 追蹤鑰匙圈」；四色 | 通路加價近 3 倍；封閉 App；品牌弱 |
 | Gloryang E-paper Tag（Kickstarter） | 眾籌中 | 彩色 E Ink 自訂圖；雙網尋物 | 尚未出貨驗證；封閉 |
 | Aura | ~$40 眾籌 | 10 個月續航 | 新創無口碑；封閉 |
@@ -16,29 +16,26 @@
 | 白牌 1.54" 四色鑰匙圈 | ~£22 | 便宜 | 無品牌、無軟體體驗、無尋物網路 |
 | AirTag / Chipolo / Pebblebee | $28-35 | 尋物網路成熟 | 沒有螢幕、沒有情感價值 |
 
-直接競品（同為免 App 網頁工具）：
+也會出現在裝置搜尋結果的工具與教學
 
 | 產品 | 形態 | 強項 | 與我們的差異 |
 |---|---|---|---|
-| SlideTag Studio（umsie121，GitHub，MIT，2026-11-25 建立） | Web Bluetooth 單頁工具 | 用 Claude 提示詞生成幻燈片、天氣/祈禱時間即時資訊幀、一鍵整批送出、iPhone 可用 Bluefy | 需自備 Anthropic API key 才能用 AI 生成；送出即覆蓋全部照片；沒有單槽管理、響鈴、維持喚醒等裝置功能；不做硬體與韌體 |
-| SlideTag.org | 16 語言設定/除錯指南站 | SEO 與說明文件 | 只做內容，不做工具 |
+| [SlideTag Studio](https://github.com/umsie121/slidetag-studio) | 網頁工具 | 用 Claude 設計圖片，透過 Web Bluetooth 傳送 | 我們示範使用自己的照片、本機轉色和指定槽位 |
+| [Slide Tag Web Configurator](https://github.com/sawaYch/slide-tag-web-configurator) | 開源網頁工具 | 專案介紹直接點出相容裝置 | 我們把實機步驟、六色比較和免硬體試傳放在同一頁 |
+| [SlideTag.org](https://slidetag.org/) | 裝置說明網站 | 涵蓋照片、設定和常見問題 | 我們聚焦照片傳輸，讀完即可操作 |
 
-結論：這個品類已被 Kodak 教育完市場（媒體一面倒報導、多次缺貨），
-硬體玩家全是封閉系統；免 App 網頁工具已有先行者，但**沒有人做
-「完整裝置控制 + 開源協定文件 + 自製開源硬體」這條線**。我們的差異化
-不要喊「唯一」，要喊「最完整、最開放」：單槽管理與裝置功能、公開量測
-（8 ms 安全下限）、韌體 C 模組與 BOM 全部開源，這是先行者沒做的。
+## 讓已買裝置的人找到傳圖工具
 
-## 我們的楔子（Wedge）
+用「Send photos to your KODAK SlideTag from a browser」說清楚誰可以用、能做什麼。產品名維持 OpenSlideTag，裝置名只用於相容性說明。以下是待驗證的搜尋意圖，沒有假設搜尋量。
 
-第一波不賣硬體，賣「解放你已經買的 SlideTag」：
+| 使用者的問題 | 分享入口 | 讀者能直接做的事 |
+|---|---|---|
+| How do I upload photos to my KODAK SlideTag without the app? | [英文傳圖指南](https://hypery11.github.io/openslidetag/kodak-slidetag.html) | 檢查瀏覽器、喚醒裝置、挑一個可覆寫的槽位 |
+| 柯達 SlideTag 怎麼傳照片？藍牙連不上怎麼辦？ | [繁中教學與排錯](https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html) | 查 iPhone 支援、連線排錯與刷新時間 |
+| 我想先看自己的照片轉成六色會怎樣 | [直接試用模擬器](https://hypery11.github.io/openslidetag/?demo=1) | 換圖、切換抖色、試傳或下載 PNG |
+| STK01 的藍牙傳輸怎麼做？ | [協定筆記](04-ble-protocol-reverse.md)和[實測紀錄](../ROADMAP.md) | 複核資料格式及速度限制 |
 
-- 免費網頁控制台（已上線）：不用裝 App、不用帳號、不用雲端，
-  瀏覽器直連就能傳圖/批次/響鈴/輪播。每一位 SlideTag 既有買家都是零成本用戶。
-- 鉤子文案方向：「Your SlideTag, unlocked. No app. No account. 1-second transfers.」
-  （傳輸 1.07 秒是實測數據，可以大方講；30/8/3 ms 的故事本身就是技術內容。）
-- 逆向故事是天然的傳播素材：不拆殼、從 APK 與韌體一路挖到工廠 AT 指令，
-  這在 Hacker News / Hackaday / Reddit r/eink 是會被主動轉載的題材。
+分享六色比較時用同一張照片，讓讀者觀察抖色前後的天空和倒影，再問他會選哪張。配圖和數字見[發布稿](21-launch-copy.md)。若提到 1.07 秒，必須註明這是單台裝置一次 BLE 傳輸的結果，電子紙刷新另需約 30 秒。8 ms 是該次成功的寫入間隔，其他裝置或環境仍可能需要降速。
 
 ## 裂變迴圈（設計成產品功能，不只是廣告）
 
@@ -62,8 +59,11 @@
 | W3 | 圖案社群庫上線、模板分享連結、Product Hunt 預告頁收集訂閱 |
 | W4 | Product Hunt 正式發布 + 自製硬體預購頁（早鳥名單）、Kickstarter 預覽頁 |
 
-每個通道都要有專屬落地頁參數（UTM），只看三個指標：控制台開啟→連線成功率、
-模板/圖案下載數、早鳥名單轉換率。不買粉、不刷星。
+### 怎麼判斷品牌搜尋有沒有帶來流量
+
+1. 取得網站權限後，向 Google Search Console 提交[網站地圖](https://hypery11.github.io/openslidetag/sitemap.xml)，確認工作室與兩篇教學的索引狀態。
+2. 在[搜尋成效報表](https://support.google.com/webmasters/answer/7576553?hl=en)用查詢篩選 `(?i)(kodak|柯達|slide[ -]?tag|stk01)`，分開看品牌詞、型號與 OpenSlideTag 本身。按頁面比較連續兩個完整七天的曝光、點擊和點閱率，另記 Product Hunt 等發布日期。資料不足就先保留原始數字。
+3. 有曝光但點擊低，先檢查搜尋標題是否對應提問。有點擊卻反覆收到同一個操作問題，就把解法提前。[GitHub Traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository)只看儲存庫活動。現有工作室沒有埋點，無法由 UTM 或 GitHub 瀏覽量推算成功傳圖次數。
 
 ## 定價（自製硬體）
 

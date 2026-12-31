@@ -153,7 +153,7 @@ export function setupShell({ onLanguage, onHelp, navigate }) {
   document.addEventListener("pointerdown", outside);
   document.addEventListener("focusin", outside);
   window.addEventListener("languagechange", () => { if (preference === "auto") change("auto"); });
-  for (const a of all(".topbar a")) {
+  for (const a of all('.topbar a[href^="#"]')) {
     a.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();

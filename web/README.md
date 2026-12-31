@@ -1,6 +1,8 @@
 # OpenSlideTag 電子紙工作室
 
-在瀏覽器編排 240 × 240 像素的六色畫面、預覽鑰匙圈外觀，或透過 Web Bluetooth 傳送到自己的 SlideTag。編輯、下載 PNG 和使用模擬裝置都不需要實機。
+在瀏覽器編排 240 × 240 像素的六色畫面、預覽鑰匙圈外觀，或透過 Web Bluetooth 傳送到自己的 KODAK SlideTag（STK01）。編輯、下載 PNG 和使用模擬裝置都不需要實機。
+
+[線上工作室](https://hypery11.github.io/openslidetag/) · [直接試用模擬裝置](https://hypery11.github.io/openslidetag/?lang=zh&demo=1) · [傳圖教學](https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html) · [English guide](https://hypery11.github.io/openslidetag/kodak-slidetag.html)
 
 ## 本機啟動
 
@@ -13,6 +15,8 @@ npm --prefix web start
 開啟 [localhost:8787](http://localhost:8787/)。也可以把 `web/` 內的靜態檔案放在 HTTPS 網站，保留 JS 模組和圖片的相對路徑。直接用 `file://` 開啟無法正常載入工作室。
 
 介面依瀏覽器偏好順序選擇繁體中文或英文，找不到對應語系時使用英文。右上角可以切換語言或恢復「跟隨瀏覽器」。手動選擇會儲存在本機。若瀏覽器禁止儲存，選擇只在當前頁面生效。
+
+分享網址可帶 `?lang=zh` 或 `?lang=en` 指定開啟時的語言，不會改寫瀏覽器儲存的偏好。加上 `demo=1` 可直接進入模擬裝置，例如 `?lang=en&demo=1`。這些網址不會自動連線或寫入實機。
 
 ## 編輯與預覽
 

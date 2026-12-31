@@ -1,7 +1,9 @@
 // Simplified and Traditional Chinese preferences share the Traditional Chinese UI.
 const copy = {
-  title: ["電子紙工作室", "E-paper studio"],
-  description: ["在瀏覽器設計六色電子紙畫面，透過藍牙傳送到自己的 SlideTag。", "Design a six-color e-paper slide and send it to your SlideTag using Web Bluetooth."],
+  title: ["免裝 App，傳照片到你的 KODAK SlideTag", "Upload photos to your KODAK SlideTag"],
+  description: ["用瀏覽器裁切照片、預覽六色電子紙效果，透過 Web Bluetooth 傳到自己的柯達 KODAK SlideTag（STK01）。免裝 App、免註冊，沒有實機也能試用模擬裝置。", "Send photos to your KODAK SlideTag (STK01) over Web Bluetooth. Crop and preview six colors in your browser. Try the simulator without a tag, app or account."],
+  compatible: ["適用 KODAK SlideTag", "For KODAK SlideTag"],
+  guideLabel: ["適用 KODAK SlideTag 的傳圖教學（另開分頁）", "For KODAK SlideTag owners · Photo guide (opens in a new tab)"],
   navigation: ["主選單", "Main navigation"],
   studio: ["工作室", "Studio"],
   device: ["裝置管理", "Device"],
@@ -168,7 +170,7 @@ const copy = {
   ready: ["工作室已就緒，可離線預覽。", "Studio ready. Preview works without a tag."],
   close: ["關閉", "Close"],
   cancel: ["取消", "Cancel"],
-  connectTitle: ["連線到 SlideTag", "Connect to SlideTag"],
+  connectTitle: ["連線到你的 KODAK SlideTag", "Connect to your KODAK SlideTag"],
   chooseDevice: ["選擇藍牙裝置", "Choose Bluetooth device"],
   localInfo: ["模擬功能只在本頁運作，重新整理後清除。", "The simulator runs in this tab and resets when you reload."],
   prepare: ["按一下 SlideTag 背面的按鈕喚醒裝置，並讓其他 App 先斷開連線。接著在藍牙清單中選取自己的 SlideTag。", "Press the button on the back of your SlideTag to wake it. Disconnect other apps, then choose your tag from the Bluetooth list."],
@@ -207,7 +209,7 @@ const copy = {
   helpPairInfo: ["使用 HTTPS 或 localhost，在桌機或 Android 的 Chrome 或 Edge 開啟。按一下裝置背面按鈕並中斷其他 App 的連線。", "Use Chrome or Edge on desktop or Android over HTTPS or localhost. Wake the tag with its rear button and disconnect other apps."],
   helpSend: ["傳送到槽位", "Transfer a slide"],
   helpSendInfo: ["選擇可以覆寫的槽位與模式。批次傳送會依序寫入。傳送時保持網頁開啟，實機刷新約需 30 秒。", "Choose a slot you can overwrite and a display mode. Batches use consecutive slots. Keep this tab open. The physical display takes about 30 seconds to refresh."],
-  cleanRoom: ["獨立清潔室實作，僅用於自有或獲授權裝置。本頁不提供韌體刷寫。", "Independent clean-room implementation. Use only with authorized devices. This page does not flash firmware."],
+  cleanRoom: ["OpenSlideTag 是獨立開源專案，與 Kodak 及 RETO Production 無隸屬關係。限用於自有或獲授權的裝置。本頁不提供韌體刷寫。", "OpenSlideTag is an independent open-source project unaffiliated with Kodak or RETO Production. Use only with authorized devices. This page does not flash firmware."],
   gotIt: ["知道了", "Got it"],
 };
 
@@ -222,6 +224,9 @@ export function detectLanguage(languages) {
 }
 
 function preferred() {
+  // Guide links open in their own language without overwriting a saved choice.
+  const requested = new URLSearchParams(globalThis.location?.search).get("lang");
+  if (requested === "zh" || requested === "en") return requested;
   try {
     const value = localStorage.getItem(localeKey);
     if (value === "en" || value === "zh") return value;
@@ -249,9 +254,14 @@ export function localize(root = document) {
   }
 }
 
-export function applyLanguage(choice = preference) {
-  if (choice !== preference) {
+export function applyLanguage(choice) {
+  if (choice) {
     preference = choice;
+    const url = new URL(location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.delete("lang");
+      history.replaceState(history.state, "", url);
+    }
     try {
       if (choice === "auto") localStorage.removeItem(localeKey);
       else localStorage.setItem(localeKey, choice);
@@ -262,6 +272,9 @@ export function applyLanguage(choice = preference) {
     : preference;
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   document.querySelector('meta[name="description"]').content = t("description");
+  for (const link of document.querySelectorAll("[data-guide]")) {
+    link.href = lang === "zh" ? "kodak-slidetag-zh-hant.html" : "kodak-slidetag.html";
+  }
   document.getElementById("langCode").textContent = lang === "zh" ? "繁中" : "EN";
   for (const el of document.querySelectorAll("[data-locale]")) {
     el.setAttribute("aria-pressed", el.dataset.locale === preference);

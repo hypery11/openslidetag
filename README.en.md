@@ -2,43 +2,50 @@
 [繁體中文](README.md)
 
 [![CI workflow](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml/badge.svg)](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml)
-[![Unreleased](https://img.shields.io/badge/release-v0.2.0-blue)](CHANGELOG.md)
+[![v0.2.0](https://img.shields.io/badge/release-v0.2.0-blue)](CHANGELOG.md)
 [![Software license MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
 
-![OpenSlideTag project preview](assets/social-preview.png)
+**Send photos to your KODAK SlideTag (STK01) from a browser, with no app or account required.** OpenSlideTag is an independent, open-source editor. Crop a photo locally, preview it in six colors at 240 × 240 pixels and send it to a slot of your choice over Web Bluetooth.
 
-![Web console demo](assets/demo.gif)
+**[Open photo editor](https://hypery11.github.io/openslidetag/?lang=en)** · [Try the simulator without a tag](https://hypery11.github.io/openslidetag/?lang=en&demo=1) · [Photo transfer guide and troubleshooting](https://hypery11.github.io/openslidetag/kodak-slidetag.html)
 
-OpenSlideTag is a collection of open-source tools and hardware designs for e-paper keychains. Use the web console to preview a photo in **six colors at 240 × 240 pixels** and send it to your KODAK SlideTag (STK01) over Bluetooth Low Energy (BLE). You can also convert images offline with Python.
+[![Open the editor to preview Mount Fuji in six colors on a simulated e-paper keychain](assets/social-preview.png)](https://hypery11.github.io/openslidetag/?lang=en)
 
 [Quick start](#quick-start) · [Features](#features) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Report a security issue](SECURITY.md)
 
 **Project status**
 
-We’ve [tested image transfers and slideshows](docs/11-test-plan.md) on a KODAK SlideTag (STK01). We’re still prototyping our own 1.54-inch e-paper keychain. Its [firmware](firmware/README.md) defines interfaces for the display, image gallery, and BLE, but there’s no complete firmware image to flash yet. OpenSlideTag is not certified for Apple Find My or Google Find Hub.
+We’ve [tested image transfers and slideshows](docs/11-test-plan.md) on an STK01. We’re still prototyping our own 1.54-inch e-paper keychain. Its [firmware modules](firmware/README.md) run in host tests, but there’s no complete firmware image to flash yet. OpenSlideTag is not certified for Apple Find My or Google Find Hub.
 
 ## Quick start
 
-Run the commands from the repository root. The web console and Python tools work independently.
-
 ### Preview and send photos in a browser
 
-With Node.js and npm installed, start the web console. No additional npm packages are required.
+1. [Open the studio](https://hypery11.github.io/openslidetag/?lang=en) and select **Choose images** or drop in a photo. The preview updates automatically. Adjust the crop or try **Dithering**.
+2. To send a photo to a real tag, use a browser with Web Bluetooth, such as Chrome on Android, macOS or Windows. Disconnect other apps from the tag and press its back button once to wake it.
+3. Select **Connect device** → **Choose Bluetooth device**, then pick your SlideTag. **Choose a slot you can safely overwrite** (0–11). A slot without a thumbnail may still contain a photo.
+4. Select **Send to device** and confirm. Keep the tab open. After the transfer, allow about 30 seconds for the e-paper display to refresh.
+
+Don’t have a tag, or using Safari on an iPhone? [Try a simulated transfer](https://hypery11.github.io/openslidetag/?lang=en&demo=1) or save a six-color PNG. The simulator never requests Bluetooth access.
+
+<details>
+<summary>Watch the demo or run the editor locally</summary>
+
+![Web console demo](assets/demo.gif)
+
+For local development, run this command from the repository root with Node.js and npm installed. No additional packages are required.
 
 ```sh
 npm --prefix web start
 ```
 
-1. Open [http://localhost:8787](http://localhost:8787) in desktop Chrome or Edge. If the console opens in Chinese, click **EN**. Click **Six colors** to preview a test pattern. You can do this without Bluetooth or a tag.
-2. Choose a photo under **圖片檔案** (image file) and click **Convert to 6-color preview**. You can also drag a photo onto the preview area to convert it automatically.
-3. To send the image, disconnect any other apps from the tag. Press the button on the back of the tag once to wake it, then click **Connect to SlideTag** and select your device.
-4. Under **槽位** (slot), **select a slot you can safely overwrite**. Check **模式** (display mode), then click **Upload to device**. Wait for the e-paper display to refresh and check the image on the tag.
+Open [http://localhost:8787](http://localhost:8787). Web Bluetooth requires `localhost` or HTTPS. See the [web console notes](web/README.md) for details. Press `Ctrl+C` in the terminal to stop the server.
 
-Use `localhost` or HTTPS for Web Bluetooth. If the tag won’t connect, check that your browser supports Web Bluetooth and has permission to use it. See the [web console guide](web/README.md) for details. When you’re done, press `Ctrl+C` in the terminal to stop the server.
+</details>
 
 ### Convert images offline with Python
 
-This example uses Python 3.12 on macOS or Linux. Try the included [four-color test image](assets/test_quadrants_preview.png) first, then point `--input` at your own photo.
+Run these commands from the repository root with Python 3.12 on macOS or Linux. Try the included [four-color test image](assets/test_quadrants_preview.png) first, then point `--input` at your own photo.
 
 ```sh
 python3 -m venv .venv

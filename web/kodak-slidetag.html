@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to upload photos to your KODAK SlideTag without an app | OpenSlideTag</title>
+  <meta name="description" content="Send a photo to your KODAK SlideTag (STK01) from Chrome. Preview six colors, choose a slot and fix Bluetooth connection problems with OpenSlideTag.">
+  <link rel="canonical" href="https://hypery11.github.io/openslidetag/kodak-slidetag.html">
+  <link rel="alternate" hreflang="en" href="https://hypery11.github.io/openslidetag/kodak-slidetag.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html">
+  <link rel="alternate" hreflang="x-default" href="https://hypery11.github.io/openslidetag/kodak-slidetag.html">
+  <meta property="og:site_name" content="OpenSlideTag">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:url" content="https://hypery11.github.io/openslidetag/kodak-slidetag.html">
+  <meta property="og:title" content="How to upload photos to your KODAK SlideTag without an app">
+  <meta property="og:description" content="Send a photo to your KODAK SlideTag (STK01) from Chrome. Preview six colors, choose a slot and fix Bluetooth connection problems with OpenSlideTag.">
+  <meta property="og:image" content="https://hypery11.github.io/openslidetag/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Six-color Mount Fuji preview on the simulated keychain in OpenSlideTag.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide/guide.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <a class="guide-home" href="./?lang=en"><img src="favicon.svg" width="35" height="35" alt="">OpenSlideTag</a>
+    <nav aria-label="Guide navigation">
+      <a href="#questions">Troubleshooting</a>
+      <a href="kodak-slidetag-zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="intro-copy">
+        <h1>Send photos to your <span>KODAK SlideTag</span></h1>
+        <p>Crop a photo, preview it in six colors and send it to your STK01 keychain. OpenSlideTag runs in your browser for free, with no app or account required.</p>
+        <div class="guide-actions">
+          <a class="btn primary" href="./?lang=en">Open photo editor<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn outlined" href="./?lang=en&amp;demo=1">Try the simulator</a>
+        </div>
+      </div>
+      <figure class="sample">
+        <div class="product">
+          <div class="cast"></div>
+          <div class="pose">
+            <div class="tag-face front">
+              <div class="eyelet"></div>
+              <div class="mount">
+                <div class="screen">
+                  <img width="240" height="240" src="guide/fuji-dither-off.png" alt="A six-color view of Mount Fuji and its reflection, with a white sky.">
+                  <img width="240" height="240" src="guide/fuji-dither-on.png" alt="With dithering, gold dots appear in the sky and the reflection looks softer.">
+                </div>
+              </div>
+              <div class="pad-print" aria-hidden="true">
+                <b>OpenSlideTag</b>
+                <span class="bars"><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="keyring" aria-hidden="true"></div>
+          </div>
+        </div>
+        <figcaption>
+          <label>Simulated display<span class="divider"></span><input type="checkbox" aria-label="Dithering" aria-describedby="hint">Dithering</label>
+          <p id="hint">Toggle dithering to see how the sky and reflection change.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <section class="instructions" aria-labelledby="steps">
+      <div>
+        <h2 id="steps">Your first photo</h2>
+        <p>For a real transfer, use a browser with <a href="https://developer.chrome.com/docs/capabilities/bluetooth">Web Bluetooth</a>, such as Chrome on Android, macOS, Windows or ChromeOS. Leave Bluetooth on and keep the tag nearby.</p>
+      </div>
+      <ol>
+        <li>
+          <h3>Frame the shot</h3>
+          <p>Select <strong>Choose images</strong> or drop in a photo. Use <strong>Crop image</strong> to frame it as a square. The editor converts it to six colors at 240 × 240 pixels on your device. Try <strong>Dithering</strong> for gradients.</p>
+        </li>
+        <li>
+          <h3>Wake and connect</h3>
+          <p>Disconnect any other app using the tag. Press the back button once, then choose <strong>Connect device</strong> → <strong>Choose Bluetooth device</strong>. Select your own tag. Connecting alone leaves the photos untouched.</p>
+        </li>
+        <li>
+          <h3>Pick a slot you can overwrite</h3>
+          <p>Under <strong>Target slot</strong>, choose one of the 12 slots (0–11). The editor can only show thumbnails for photos sent during this session. <strong>A slot with no thumbnail may still contain a photo.</strong></p>
+        </li>
+        <li>
+          <h3>Send and wait for the display</h3>
+          <p>Choose <strong>Send to device</strong> and confirm the slot. Keep the tab in front and the screen unlocked. After the transfer, the display may flash for <a href="https://www.kodak.retopro.co/pages/kodak-slide-tag-support">about 30 seconds</a> while the pigments settle.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="instructions" aria-labelledby="questions">
+      <h2 id="questions">Transfer questions</h2>
+      <div class="questions">
+        <details>
+          <summary>Do I need KODAK Memory Link?</summary>
+          <p>For photo transfers with OpenSlideTag, you can use a supported browser on its own. Use the <a href="https://www.kodak.retopro.co/pages/kodak-slide-tag-support">manufacturer’s guide</a> for initial setup, tracking features or help with the companion app.</p>
+        </details>
+        <details>
+          <summary>Can I use Safari on an iPhone?</summary>
+          <p>You can try the preview, save a PNG and use the simulator. <a href="https://caniuse.com/web-bluetooth">Safari on iOS lacks Web Bluetooth</a>. To send to the physical tag, open the editor in a supported browser on another device.</p>
+        </details>
+        <details>
+          <summary>Why is my tag missing from the Bluetooth list?</summary>
+          <p>Close other connections to the tag, check your browser’s Bluetooth permissions and wake the tag again. Open the HTTPS editor directly in Chrome if you followed a link in a messaging app.</p>
+        </details>
+        <details>
+          <summary>What if the upload stalls?</summary>
+          <p>Check the physical screen before retrying. If the photo hasn’t changed after the refresh, reconnect, select <strong>Stable · 30 ms</strong> under <strong>Transfer speed</strong> and try one photo first.</p>
+        </details>
+        <details>
+          <summary>Can I test the upload without a tag?</summary>
+          <p><a href="./?lang=en&amp;demo=1">Open the simulator</a>, pick a sample, then choose <strong>Send to simulator</strong>. Open <strong>Device</strong> to see the slot. Simulated photos stay in this tab and disappear on reload. No Bluetooth request is made.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>OpenSlideTag is an independent open-source project unaffiliated with Kodak or RETO Production. Use only with devices you own or have permission to use.</p>
+    <a href="https://github.com/hypery11/openslidetag/blob/main/README.en.md">Source on GitHub</a>
+  </footer>
+</body>
+</html>

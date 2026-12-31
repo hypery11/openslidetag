@@ -1,42 +1,49 @@
 # OpenSlideTag
-[English](README.en.md)
+[English](README.en.md) · [How to upload photos to your KODAK SlideTag](https://hypery11.github.io/openslidetag/kodak-slidetag.html)
 
 [![CI 工作流程](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml/badge.svg)](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml)
 [![v0.2.0](https://img.shields.io/badge/release-v0.2.0-blue)](CHANGELOG.md)
 [![軟體授權 MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
 
-![OpenSlideTag 社群預覽圖](assets/social-preview.png)
+**用瀏覽器把照片傳到你的柯達 KODAK SlideTag（STK01），免裝 App、免註冊。** OpenSlideTag 是獨立開源工具，照片在本機裁切、轉成 240 × 240 六色預覽，再透過 Web Bluetooth 傳到你指定的槽位。
 
-![網頁控制台操作演示](assets/demo.gif)
+**[開啟照片編輯器](https://hypery11.github.io/openslidetag/?lang=zh)** · [沒有實機？試用模擬裝置](https://hypery11.github.io/openslidetag/?lang=zh&demo=1) · [傳圖教學與連線排錯](https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html)
 
-OpenSlideTag 是一套開源的電子紙鑰匙圈工具與硬體設計。你可以在瀏覽器把照片轉成 **240 × 240 六色預覽**，再透過低功耗藍牙（BLE）傳到自己的 KODAK SlideTag（STK01），也可以用 Python 離線轉圖。
+[![開啟 OpenSlideTag，在模擬電子紙鑰匙圈預覽六色富士山](web/social-preview-zh-hant.png)](https://hypery11.github.io/openslidetag/?lang=zh)
 
 [快速上手](#快速上手) · [功能一覽](#功能一覽) · [文件索引](#文件索引) · [參與開發](CONTRIBUTING.md) · [變更記錄](CHANGELOG.md) · [安全通報](SECURITY.md)
 
-**目前進度**　專案已有 STK01 的[傳圖與輪播實測記錄](docs/11-test-plan.md)。自製的 1.54 吋電子紙鑰匙圈仍在打樣階段，[韌體](firmware/README.md)目前只有介面骨架。OpenSlideTag 尚未取得 Apple Find My 或 Google Find Hub 認證。
+**目前進度**　STK01 已有[傳圖與輪播實測記錄](docs/11-test-plan.md)。自製的 1.54 吋電子紙鑰匙圈仍在打樣，[韌體模組](firmware/README.md)可在主機測試，尚無可直接燒錄的完整韌體。OpenSlideTag 尚未取得 Apple Find My 或 Google Find Hub 認證。
 
 ## 快速上手
 
-以下指令都從專案根目錄執行。網頁與 Python 工具可單獨使用。
-
 ### 在瀏覽器預覽與傳圖
 
-準備 Node.js 和 npm，執行下列指令即可啟動控制台。網頁沒有額外套件依賴。
+1. [開啟工作室](https://hypery11.github.io/openslidetag/?lang=zh)，按「選擇圖片」或拖入照片。預覽會自動更新，可以調整裁切和六色抖色。
+2. 要傳到實機，請使用支援 Web Bluetooth 的瀏覽器，例如 Android、macOS 或 Windows 上的 Chrome。先中斷其他 App 的連線，按一下鑰匙圈背面按鈕。
+3. 按「連線裝置」→「選擇藍牙裝置」，選取自己的 SlideTag。從 0–11 選一個**可以覆寫的槽位**。空白縮圖也可能對應到已有照片的槽位。
+4. 按「上傳到裝置」並確認。保持分頁開啟，資料送完後再等約 30 秒讓電子紙刷新。
+
+沒有實機或正在用 iPhone 的 Safari？[直接試傳到模擬裝置](https://hypery11.github.io/openslidetag/?lang=zh&demo=1)，或下載六色 PNG。模擬器不會請求藍牙權限。
+
+<details>
+<summary>查看操作示範與本機啟動方式</summary>
+
+![網頁控制台操作演示](assets/demo.gif)
+
+開發時可用 Node.js 在專案根目錄啟動工作室，無須安裝額外套件。
 
 ```sh
 npm --prefix web start
 ```
 
-1. 用桌面版 Chrome 或 Edge 開啟 [http://localhost:8787](http://localhost:8787)。按「六色塊」即可試看預覽，這一步不需要藍牙或實機。
-2. 換成自己的照片時，選擇圖片檔案後按「轉成六色預覽」。也可以拖曳圖片到預覽框。
-3. 要傳圖時，先讓其他 App 斷開連線，按一下裝置背面的按鈕喚醒，再按「連線到 SlideTag」選取自己的裝置。
-4. **選擇可以覆寫的槽位**，確認模式後按「上傳到裝置」。等待電子紙刷新，再檢查實際畫面。
+開啟 [http://localhost:8787](http://localhost:8787)。Web Bluetooth 需要 `localhost` 或 HTTPS。詳見[網頁控制台說明](web/README.md)。使用完畢後按 `Ctrl+C` 停止伺服器。
 
-Web Bluetooth 需要 `localhost` 或 HTTPS。若無法連線，請先確認瀏覽器支援與藍牙權限，詳見[網頁控制台說明](web/README.md)。使用完畢後，在終端機按 `Ctrl+C` 停止伺服器。
+</details>
 
 ### 用 Python 離線轉圖
 
-以下以 Python 3.12 和 macOS／Linux 為例。先用內附的[四色方格測試圖](assets/test_quadrants_preview.png)驗證環境，之後可將 `--input` 換成自己的照片。
+以下以 Python 3.12 和 macOS／Linux 為例，在專案根目錄執行。先用內附的[四色方格測試圖](assets/test_quadrants_preview.png)驗證環境，之後可將 `--input` 換成自己的照片。
 
 ```sh
 python3 -m venv .venv
