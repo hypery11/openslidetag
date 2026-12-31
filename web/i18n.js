@@ -6,6 +6,7 @@ const copy = {
   star: ["在 GitHub 收藏", "Star on GitHub"],
   starShort: ["收藏", "Star"],
   starHint: ["在 GitHub 收藏 OpenSlideTag（另開分頁後按 Star）", "Star on GitHub · Choose Star in the new tab to save OpenSlideTag"],
+  starAction: ["在新分頁按 Star 即可收藏", "Choose Star in the new tab."],
   guideLabel: ["適用 KODAK SlideTag 的傳圖教學（另開分頁）", "For KODAK SlideTag owners · Photo guide (opens in a new tab)"],
   navigation: ["主選單", "Main navigation"],
   studio: ["工作室", "Studio"],

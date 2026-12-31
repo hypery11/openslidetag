@@ -90,7 +90,8 @@ function tips() {
     timer = setTimeout(() => {
       if (!target.getClientRects().length) return;
       const rect = target.getBoundingClientRect();
-      tip.textContent = target.getAttribute("aria-label");
+      tip.dataset.tip = target.dataset.tip || "";
+      tip.textContent = tip.dataset.tip ? t(tip.dataset.tip) : target.getAttribute("aria-label");
       tip.hidden = false;
       let left = rect.left + (rect.width - tip.offsetWidth) / 2;
       left = Math.max(7, Math.min(innerWidth - tip.offsetWidth - 7, left));

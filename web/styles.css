@@ -676,6 +676,8 @@ button.busy [data-icon], #btnRefreshPreview.inking [data-icon] { animation: spin
     top: calc(var(--header) + clamp(14px, 3.2vh, 36px)); bottom: auto;
     max-width: min(425px, calc(100vw - var(--side) - 410px));
   }
+  /* Transfer and connection feedback occupy the space below the Star link. */
+  :is(#progress, #toast):not([hidden]) ~ #tooltip[data-tip="starAction"] { visibility: hidden; }
 }
 @media (max-width: 1140px) {
   :root { --gutter: 28px; --side: 395px; }
