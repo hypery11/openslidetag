@@ -18,6 +18,12 @@ npm --prefix web start
 
 分享網址可帶 `?lang=zh` 或 `?lang=en` 指定開啟時的語言，不會改寫瀏覽器儲存的偏好。加上 `demo=1` 可直接進入模擬裝置，例如 `?lang=en&demo=1`。這些網址不會自動連線或寫入實機。
 
+## 自行部署與搜尋收錄
+
+部署到其他網址時，請把 `index.html`、兩份 `kodak-slidetag*.html` 和 `sitemap.xml` 內的正式站點網址改成自己的 HTTPS 前綴，保留結尾的斜線。中英文教學各有獨立網址，分享用的語言與模擬器參數不列入網站地圖。
+
+[Pages 工作流程](../.github/workflows/pages.yml)讀取選用的儲存庫變數 `PAGES_GOOGLE_SITE_VERIFICATION`。若要使用 [Google Search Console 的 HTML 檔案驗證](https://support.google.com/webmasters/answer/9008080?hl=zh-Hant)，請只填入自己網站驗證檔的完整單行文字。這段文字會公開在部署後的網站。留空即可略過，毋須提供帳號密碼或 API 金鑰。
+
 ## 編輯與預覽
 
 - **圖片**　點選範例，或選取、拖入、貼上自己的圖片。每批最多 12 張，匯入時預設從中央裁成正方形。按「調整裁切」可拖曳、縮放或旋轉，按「套用」才會更新成品。桌面可拖曳縮圖排序，手機可用前後移動按鈕。切回範例不會清空照片。

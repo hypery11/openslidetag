@@ -35,7 +35,22 @@ jobs:
           test -s web/index.html
           test -s web/styles.css
           test -s web/app.js
+          test -s web/kodak-slidetag.html
+          test -s web/kodak-slidetag-zh-hant.html
+          test -s web/sitemap.xml
           node --input-type=module --check < web/app.js
+      # Keep account-specific site ownership out of forks and self-hosted copies.
+      - name: Include this site's Google verification file
+        if: vars.PAGES_GOOGLE_SITE_VERIFICATION != ''
+        shell: bash
+        env:
+          VERIFICATION: ${{ vars.PAGES_GOOGLE_SITE_VERIFICATION }}
+        run: |
+          if [[ ! "$VERIFICATION" =~ ^google-site-verification:\ (google[a-f0-9]+\.html)$ ]]; then
+            echo "Expected the single line from Google's HTML verification file." >&2
+            exit 1
+          fi
+          printf '%s' "$VERIFICATION" > "web/${BASH_REMATCH[1]}"
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
