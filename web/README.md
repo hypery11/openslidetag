@@ -46,7 +46,7 @@ The case, back view, slideshow and refresh animations are simulations. The real 
 
 Photos are processed locally. **Activity** keeps up to 200 events in this tab, including possible device names and packet data. Check screenshots before sharing. Reloading clears the photos, text, simulated slots and activity history.
 
-**Star on GitHub** opens the [project repository](https://github.com/hypery11/openslidetag) in a new tab. Choose **Star** there to save it. The studio doesn’t request GitHub permissions.
+**Star on GitHub** opens the [project repository](https://github.com/hypery11/openslidetag) in a new tab. Choose **Star** there to save it. The studio doesn’t request GitHub permissions. The button uses [GitHub’s official Invertocat](https://brand.github.com/foundations/logo) to identify the link. Only the star moves, and it stays still when reduced motion is enabled.
 
 Use the editor only with devices you own or have permission to operate. It cannot flash firmware. See the [protocol notes](../docs/04-ble-protocol-reverse.md) for details.
 
@@ -78,7 +78,7 @@ npm --prefix web start
 
 分享網址可帶 `?lang=zh` 或 `?lang=en` 指定開啟時的語言，不會改寫瀏覽器儲存的偏好。加上 `demo=1` 可直接進入模擬裝置，例如 `?lang=en&demo=1`。這些網址不會自動連線或寫入實機。
 
-「到 GitHub 加星」會另開[專案頁](https://github.com/hypery11/openslidetag)，可在該頁按 **Star** 收藏。工作室不會要求 GitHub 帳號授權。
+按「在 GitHub 收藏」會另開[專案頁](https://github.com/hypery11/openslidetag)，在該頁按 **Star** 即可收藏。工作室不會要求 GitHub 帳號授權。按鈕使用 [GitHub 官方 Invertocat 標誌](https://brand.github.com/foundations/logo)，只有星星會動。開啟「減少動態效果」時，星星會保持靜止。
 
 ### 自行部署與搜尋收錄
 

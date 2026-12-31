@@ -7,7 +7,7 @@ Changes for OpenSlideTag users and contributors are grouped by release date. Wor
 ## Unreleased
 
 - GitHub now opens in English. The [Traditional Chinese README](README.zh-Hant.md) remains one click away. The [previous English URL](README.en.md) still leads to the editor, simulator and full documentation.
-- The [studio](web/README.md) and both photo guides now have a **Star on GitHub** link. It opens the repository in a new tab so you can star it without leaving the editor.
+- The [studio](web/README.md) and both photo guides now have a **Star on GitHub** link with the GitHub logo. It opens the repository in a new tab. The studio briefly animates the star once during a pause, respecting reduced motion preferences.
 - The contribution guide, security policy, issue forms and pull request template now lead with English and include Traditional Chinese.
 
 ## v0.2.0 - 2026-12-30
@@ -43,7 +43,7 @@ Changes for OpenSlideTag users and contributors are grouped by release date. Wor
 ### 未發布（Unreleased）
 
 - GitHub 首頁改為英文優先，頁首可切換至[完整繁中版](README.zh-Hant.md)。[原英文網址](README.en.md)保留工作室、模擬器及完整說明的入口。
-- [工作室](web/README.md#繁體中文)與中英傳圖教學新增「到 GitHub 加星」連結。另開儲存庫分頁，使用者可自行按 Star，原本的編輯畫面會保留。
+- [工作室](web/README.md#繁體中文)與中英傳圖教學新增「在 GitHub 收藏」連結，附 GitHub 標誌。另開專案分頁後按 Star 即可收藏。工作室閒置時，星星會短暫跳動一次，並遵循「減少動態效果」偏好。
 - 貢獻指南、安全政策、Issue 表單與 PR 模板改為英文優先，保留繁中說明。
 
 ### v0.2.0 - 2026-12-30
