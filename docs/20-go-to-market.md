@@ -61,9 +61,19 @@
 
 ### 怎麼判斷品牌搜尋有沒有帶來流量
 
-1. 取得網站權限後，向 Google Search Console 提交[網站地圖](https://hypery11.github.io/openslidetag/sitemap.xml)，確認工作室與兩篇教學的索引狀態。
-2. 在[搜尋成效報表](https://support.google.com/webmasters/answer/7576553?hl=en)用查詢篩選 `(?i)(kodak|柯達|slide[ -]?tag|stk01)`，分開看品牌詞、型號與 OpenSlideTag 本身。按頁面比較連續兩個完整七天的曝光、點擊和點閱率，另記 Product Hunt 等發布日期。資料不足就先保留原始數字。
-3. 有曝光但點擊低，先檢查搜尋標題是否對應提問。有點擊卻反覆收到同一個操作問題，就把解法提前。[GitHub Traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository)只看儲存庫活動。現有工作室沒有埋點，無法由 UTM 或 GitHub 瀏覽量推算成功傳圖次數。
+2026-12-31 已用 Search Console 的「網址檢查」逐一確認工作室和兩篇教學均已編入索引。這只表示頁面有機會出現在搜尋結果中。要知道使用者搜尋哪些字、點進哪一頁，請看[搜尋成效報表](https://support.google.com/webmasters/answer/7576553?hl=zh-Hant)。
+
+在「查詢」選自訂規則運算式，分次套用。單搜 `slidetag` 也會匹配 `OpenSlideTag`，容易高估裝置名稱帶來的流量。
+
+| 想知道的事 | 查詢篩選條件 |
+|---|---|
+| 有多少搜尋明確提到 Kodak、柯達或型號？ | `(?i)(kodak\|柯達\|stk[ -]?01)` |
+| 有多少搜尋直接提到 SlideTag，包括有空格或連字號的寫法？ | `(?i)(^\|[^a-z])slide[ -]?tag` |
+| 有多少人已知道開源專案名稱？ | `(?i)open[ -]?slide[ -]?tag` |
+
+同一查詢可能提及多個名稱，三組數字不能相加。分頁比較兩個完整七天的曝光、點擊和點閱率，另記 Product Hunt 等發布日期。資料不足就先保留原始數字。
+
+有曝光但點擊低，先檢查搜尋標題是否對應提問。有點擊卻反覆收到同一個操作問題，就把解法提前。[GitHub Traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository)只看儲存庫活動。現有工作室沒有埋點，無法由 UTM 或 GitHub 瀏覽量推算成功傳圖次數。
 
 ## 定價（自製硬體）
 

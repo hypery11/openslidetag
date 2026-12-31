@@ -37,7 +37,9 @@ git push -u origin main
 - [x] Settings → Pages → Build and deployment → Source 選 **GitHub Actions**。
 - [x] Actions → Deploy web to GitHub Pages → Run workflow（或推一次 `web/` 變更）。
 - [x] 在[線上工作室](https://hypery11.github.io/openslidetag/)選取範例，確認六色預覽正常。實機測試請挑選可覆寫的槽位。
-- [ ] 在 Google Search Console 確認網站權限、提交[網站地圖](https://hypery11.github.io/openslidetag/sitemap.xml)，再依[品牌搜尋成效檢查方式](20-go-to-market.md)追蹤兩篇教學。
+- [x] 2026-12-31 已驗證 Google Search Console 的專案網址前置字元，並提交[網站地圖](https://hypery11.github.io/openslidetag/sitemap.xml)。保留部署用的儲存庫變數，詳見[自行部署說明](../web/README.md#自行部署與搜尋收錄)。
+- [x] 同日逐頁檢查[工作室](https://hypery11.github.io/openslidetag/)、[英文教學](https://hypery11.github.io/openslidetag/kodak-slidetag.html)與[繁中教學](https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html)。Google 顯示三頁均已編入索引，檢索到的標題均包含相容裝置名稱。
+- [ ] 有完整週資料後，依[品牌搜尋成效檢查方式](20-go-to-market.md#怎麼判斷品牌搜尋有沒有帶來流量)比較各入口的曝光和點擊。
 
 ## 4. 社群設定
 
