@@ -2,13 +2,15 @@ import { applyLanguage, t } from "./i18n.js";
 import { insertIcons, setIcon } from "./icons.js";
 import { u32be, PAGE_PAYLOAD } from "./protocol.js";
 import { TagLink, TransferError, sleep, slotParams, success } from "./transport.js";
-import { mountModel, paint, showOriginal, exportPNG, syncCompactPreview } from "./display.js";
+import { mountModel, paint, showOriginal, exportPNG, syncCompactPreview, reducedMotion } from "./display.js";
+import { setupStarPrompt } from "./star-prompt.js";
 import { createEditor } from "./editor.js";
 import { $, all, notice, log, renderLog, confirmAction, positionNav, setupShell } from "./shell.js";
 
 applyLanguage();
 insertIcons();
 const move = mountModel(advance);
+const cueStar = setupStarPrompt(reducedMotion);
 
 const slotCount = 12;
 const modeKeys = { 1: "appMode", 2: "album", 3: "slides", 5: "countdown" };
@@ -30,6 +32,7 @@ const editor = createEditor({
     faceFront();
     renderPreview(transition);
     controls();
+    if (transition === "change" && !busy) cueStar();
   },
   notice,
   active: () => !busy && !pairing,
@@ -246,6 +249,7 @@ function advance(direction, autoplay = false) {
       updateSlots();
     }
     renderPreview(autoplay ? "refresh" : "change");
+    if (!autoplay) cueStar();
   } else {
     sliding = autoplay;
     editor.advance(direction, autoplay ? "refresh" : "change");
@@ -293,7 +297,11 @@ $("btnRefreshPreview").onclick = () => {
 };
 $("btnDownload").onclick = () => {
   const frame = visibleFrame();
-  if (frame) { exportPNG(frame); notice("savedPNG"); }
+  if (frame) {
+    exportPNG(frame);
+    notice("savedPNG");
+    cueStar();
+  }
 };
 $("btnCompare").onclick = () => {
   pause();
@@ -638,6 +646,7 @@ async function send(batch) {
     progressInfo = null;
     updateProgress();
     setBusy(false);
+    if (done === count) cueStar();
   }
 }
 $("btnUpload").onclick = () => send(false);

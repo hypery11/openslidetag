@@ -46,7 +46,9 @@ The case, back view, slideshow and refresh animations are simulations. The real 
 
 Photos are processed locally. **Activity** keeps up to 200 events in this tab, including possible device names and packet data. Check screenshots before sharing. Reloading clears the photos, text, simulated slots and activity history.
 
-**Star on GitHub** opens the [project repository](https://github.com/hypery11/openslidetag) in a new tab. Choose **Star** there to save it. The studio doesn’t request GitHub permissions. The button uses [GitHub’s official Invertocat](https://brand.github.com/foundations/logo) to identify the link. Only the star moves, and it stays still when reduced motion is enabled.
+**Star on GitHub** opens the [project repository](https://github.com/hypery11/openslidetag) in a new tab. Choose **Star** there to save it. The studio doesn’t request GitHub permissions. The button uses [GitHub’s official Invertocat](https://brand.github.com/foundations/logo) to identify the link.
+
+The [star animation](guide/star-preview-en.gif) plays shortly after the studio opens. Changing a photo, saving a PNG or completing a transfer can replay it. Rapid actions share a 3.2-second cooldown. Two follow-up cues are scheduled at random intervals, even while you’re using the studio. Opening the repository stops these prompts for the current page. Reduced motion keeps the star still.
 
 Use the editor only with devices you own or have permission to operate. It cannot flash firmware. See the [protocol notes](../docs/04-ble-protocol-reverse.md) for details.
 
@@ -78,7 +80,9 @@ npm --prefix web start
 
 分享網址可帶 `?lang=zh` 或 `?lang=en` 指定開啟時的語言，不會改寫瀏覽器儲存的偏好。加上 `demo=1` 可直接進入模擬裝置，例如 `?lang=en&demo=1`。這些網址不會自動連線或寫入實機。
 
-按「在 GitHub 收藏」會另開[專案頁](https://github.com/hypery11/openslidetag)，在該頁按 **Star** 即可收藏。工作室不會要求 GitHub 帳號授權。按鈕使用 [GitHub 官方 Invertocat 標誌](https://brand.github.com/foundations/logo)，只有星星會動。開啟「減少動態效果」時，星星會保持靜止。
+按「在 GitHub 收藏」會另開[專案頁](https://github.com/hypery11/openslidetag)，在該頁按 **Star** 即可收藏。工作室不會要求 GitHub 帳號授權。按鈕使用 [GitHub 官方 Invertocat 標誌](https://brand.github.com/foundations/logo)。
+
+開啟工作室約半秒後就能看到[星星動畫](guide/star-preview-zh.gif)。切換照片、儲存 PNG 或完成傳圖也能觸發，連續操作時每 3.2 秒最多播放一次。另有兩次隨機提示，不必停下操作。開啟專案連結後，這一頁就會停止自動提示。開啟「減少動態效果」時，星星會保持靜止。
 
 ### 自行部署與搜尋收錄
 

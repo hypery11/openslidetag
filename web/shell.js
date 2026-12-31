@@ -114,45 +114,8 @@ function tips() {
   for (const b of all("[data-hint]")) b.onclick = () => show(b, true);
 }
 
-// Offer one quiet invitation. Once the visitor notices the link, leave it alone.
-function inviteStar() {
-  const link = document.querySelector(".topbar .repo-star");
-  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  if (!motion.matches) return;
-
-  const listeners = new AbortController();
-  const options = { signal: listeners.signal, passive: true };
-  let timer;
-  function finish() {
-    clearTimeout(timer);
-    listeners.abort();
-    link.classList.remove("inviting");
-  }
-  function invite() {
-    const rect = link.getBoundingClientRect();
-    if (document.hidden || !motion.matches || rect.top < 0 || rect.bottom > innerHeight ||
-        $("studio").hidden || $("editorFields").disabled || !$("languages").hidden || lastNotice ||
-        document.querySelector("dialog[open], .expanded, .preparing, .dragover, .playing, #compareRange:not([hidden])") ||
-        document.activeElement?.matches("input, textarea, select, [contenteditable]")) return finish();
-    link.addEventListener("animationend", finish, options);
-    link.addEventListener("animationcancel", finish, options);
-    link.classList.add("inviting");
-  }
-  function waitForPause() {
-    if (link.classList.contains("inviting")) return finish();
-    clearTimeout(timer);
-    if (!document.hidden) timer = setTimeout(invite, 4500 + Math.random() * 3500);
-  }
-  for (const type of ["pointerdown", "keydown", "scroll", "visibilitychange"]) {
-    document.addEventListener(type, waitForPause, { ...options, capture: true });
-  }
-  for (const type of ["pointerenter", "focus", "click"]) link.addEventListener(type, finish, options);
-  waitForPause();
-}
-
 export function setupShell({ onLanguage, onHelp, navigate }) {
   tips();
-  inviteStar();
   const button = $("btnLang"), menu = $("languages");
   function setOpen(open) {
     menu.hidden = !open;
