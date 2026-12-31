@@ -1,49 +1,54 @@
 # OpenSlideTag
-[English](README.en.md) · [How to upload photos to your KODAK SlideTag](https://hypery11.github.io/openslidetag/kodak-slidetag.html)
 
-[![CI 工作流程](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml/badge.svg)](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml)
+**English** · [繁體中文](README.zh-Hant.md)
+
+[![CI workflow](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml/badge.svg)](https://github.com/hypery11/openslidetag/actions/workflows/ci.yml)
 [![v0.2.0](https://img.shields.io/badge/release-v0.2.0-blue)](CHANGELOG.md)
-[![軟體授權 MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
+[![Software license MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
 
-**用瀏覽器把照片傳到你的柯達 KODAK SlideTag（STK01），免裝 App、免註冊。** OpenSlideTag 是獨立開源工具，照片在本機裁切、轉成 240 × 240 六色預覽，再透過 Web Bluetooth 傳到你指定的槽位。
+**Send photos to your KODAK SlideTag (STK01) from a browser, without installing an app or creating an account.** Crop a photo in your browser, preview it in six colors at 240 × 240 pixels, then send it over Web Bluetooth to one of 12 slots. OpenSlideTag is an independent open-source editor.
 
-**[開啟照片編輯器](https://hypery11.github.io/openslidetag/?lang=zh)** · [沒有實機？試用模擬裝置](https://hypery11.github.io/openslidetag/?lang=zh&demo=1) · [傳圖教學與連線排錯](https://hypery11.github.io/openslidetag/kodak-slidetag-zh-hant.html)
+**[Open photo editor](https://hypery11.github.io/openslidetag/?lang=en)** · [Try the simulator without a tag](https://hypery11.github.io/openslidetag/?lang=en&demo=1) · [Photo transfer guide and troubleshooting](https://hypery11.github.io/openslidetag/kodak-slidetag.html)
 
-[![開啟 OpenSlideTag，在模擬電子紙鑰匙圈預覽六色富士山](web/social-preview-zh-hant.png)](https://hypery11.github.io/openslidetag/?lang=zh)
+[![Open the editor to preview Mount Fuji in six colors on a simulated e-paper keychain](assets/social-preview.png)](https://hypery11.github.io/openslidetag/?lang=en)
 
-[快速上手](#快速上手) · [功能一覽](#功能一覽) · [文件索引](#文件索引) · [參與開發](CONTRIBUTING.md) · [變更記錄](CHANGELOG.md) · [安全通報](SECURITY.md)
+[Quick start](#quick-start) · [Features](#features) · [Documentation](#documentation) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Report a security issue](SECURITY.md)
 
-**目前進度**　STK01 已有[傳圖與輪播實測記錄](docs/11-test-plan.md)。自製的 1.54 吋電子紙鑰匙圈仍在打樣，[韌體模組](firmware/README.md)可在主機測試，尚無可直接燒錄的完整韌體。OpenSlideTag 尚未取得 Apple Find My 或 Google Find Hub 認證。
+Choose **Star** at the top of this repository to save OpenSlideTag for your next photo update.
 
-## 快速上手
+**Project status**
 
-### 在瀏覽器預覽與傳圖
+We’ve [tested image transfers and slideshows](docs/11-test-plan.md) on an STK01. We’re still prototyping our own 1.54-inch e-paper keychain. Its [firmware modules](firmware/README.md) run in host tests, but there’s no complete firmware image to flash yet. OpenSlideTag is not certified for Apple Find My or Google Find Hub.
 
-1. [開啟工作室](https://hypery11.github.io/openslidetag/?lang=zh)，按「選擇圖片」或拖入照片。預覽會自動更新，可以調整裁切和六色抖色。
-2. 要傳到實機，請使用支援 Web Bluetooth 的瀏覽器，例如 Android、macOS 或 Windows 上的 Chrome。先中斷其他 App 的連線，按一下鑰匙圈背面按鈕。
-3. 按「連線裝置」→「選擇藍牙裝置」，選取自己的 SlideTag。從 0–11 選一個**可以覆寫的槽位**。空白縮圖也可能對應到已有照片的槽位。
-4. 按「上傳到裝置」並確認。保持分頁開啟，資料送完後再等約 30 秒讓電子紙刷新。
+## Quick start
 
-沒有實機或正在用 iPhone 的 Safari？[直接試傳到模擬裝置](https://hypery11.github.io/openslidetag/?lang=zh&demo=1)，或下載六色 PNG。模擬器不會請求藍牙權限。
+### Preview and send photos in a browser
+
+1. [Open the studio](https://hypery11.github.io/openslidetag/?lang=en) and select **Choose images** or drop in a photo. The preview updates automatically. Adjust the crop or try **Dithering**.
+2. To send a photo to a real tag, use a browser with Web Bluetooth, such as Chrome on Android, macOS or Windows. Disconnect other apps from the tag and press its back button once to wake it.
+3. Select **Connect device** → **Choose Bluetooth device**, then pick your SlideTag. **Choose a slot you can safely overwrite** (0–11). A slot without a thumbnail may still contain a photo.
+4. Select **Send to device** and confirm. Keep the tab open. After the transfer, allow about 30 seconds for the e-paper display to refresh.
+
+Don’t have a tag, or using Safari on an iPhone? [Try a simulated transfer](https://hypery11.github.io/openslidetag/?lang=en&demo=1) or save a six-color PNG. The simulator never requests Bluetooth access.
 
 <details>
-<summary>查看操作示範與本機啟動方式</summary>
+<summary>Watch the demo or run the editor locally</summary>
 
-![網頁控制台操作演示](assets/demo.gif)
+![Web console demo](assets/demo.gif)
 
-開發時可用 Node.js 在專案根目錄啟動工作室，無須安裝額外套件。
+For local development, run this command from the repository root with Node.js and npm installed. No additional packages are required.
 
 ```sh
 npm --prefix web start
 ```
 
-開啟 [http://localhost:8787](http://localhost:8787)。Web Bluetooth 需要 `localhost` 或 HTTPS。詳見[網頁控制台說明](web/README.md)。使用完畢後按 `Ctrl+C` 停止伺服器。
+Open [http://localhost:8787](http://localhost:8787). Web Bluetooth requires `localhost` or HTTPS. See the [web console notes](web/README.md) for details. Press `Ctrl+C` in the terminal to stop the server.
 
 </details>
 
-### 用 Python 離線轉圖
+### Convert images offline with Python
 
-以下以 Python 3.12 和 macOS／Linux 為例，在專案根目錄執行。先用內附的[四色方格測試圖](assets/test_quadrants_preview.png)驗證環境，之後可將 `--input` 換成自己的照片。
+Run these commands from the repository root with Python 3.12 on macOS or Linux. Try the included [four-color test image](assets/test_quadrants_preview.png) first, then point `--input` at your own photo.
 
 ```sh
 python3 -m venv .venv
@@ -53,64 +58,66 @@ python tools/eink_convert.py --input assets/test_quadrants_preview.png \
   --output frame.bin --preview preview.png
 ```
 
-開啟 `preview.png` 可檢查 240 × 240 的轉換結果。`frame.bin` 是每像素 4 位元的原始幀，共 28,800 位元組。處理文字或 QR Code 時，可加上 `--no-dither` 關閉抖色。
+Open `preview.png` to check the 240 × 240 result. The raw frame in `frame.bin` uses 4 bits per pixel and is 28,800 bytes long. For text or QR codes, add `--no-dither` to turn off dithering.
 
 <details>
-<summary>展開協定自檢與 BLE 連線診斷步驟</summary>
+<summary>Run the protocol self-check and troubleshoot BLE connections</summary>
 
-協定自檢只用到 Python 標準函式庫。成功時會印出 `xte_protocol self-check OK`。
+The protocol self-check uses only the Python standard library. Look for `xte_protocol self-check OK` in the output.
 
 ```sh
 python3 tools/xte_protocol.py
 ```
 
-若要檢查自己的裝置，請先完成上方 Python 安裝步驟並喚醒裝置，再執行掃描。將第二行的 `YOUR_DEVICE_ADDRESS` 換成掃描結果中屬於自己裝置的位址（macOS 使用 CoreBluetooth UUID，Linux 使用 MAC 位址）。
+To inspect your tag, complete the Python setup above and wake the device. Run the scan first. In the second command, replace `YOUR_DEVICE_ADDRESS` with your tag’s address from the scan results. On macOS, use the CoreBluetooth UUID. On Linux, use the MAC address.
 
 ```sh
 python tools/ble_scan.py --timeout 15
 python tools/ble_dump.py --address YOUR_DEVICE_ADDRESS
 ```
 
-掃描結果可能包含附近其他裝置的資訊。分享前請先閱讀[資料處理指引](CONTRIBUTING.md#可公開的資料)。
+Scan results can include information about other devices nearby. Read the [data sharing guidelines](CONTRIBUTING.md#what-you-can-share) before posting any output.
 
 </details>
 
-## 功能一覽
+## Features
 
-| 想做的事 | 使用方式 | 需要實機 |
+| Task | Tool | Tag required? |
 | --- | --- | --- |
-| 預覽照片、文字卡、色塊與測試圖 | [網頁控制台](web/README.md) | 否 |
-| 產生六色 PNG 預覽與原始幀 | [eink_convert.py](tools/eink_convert.py) | 否 |
-| 檢查 XTE 指令、分頁與 XTEK 圖檔封裝 | [xte_protocol.py](tools/xte_protocol.py) | 否 |
-| 透過 BLE 傳圖至 12 個槽位之一 | [網頁控制台](web/README.md)或 [send_photo.py](tools/send_photo.py) | 是 |
-| 顯示或刪除單張圖片、設定輪播、同步時間、響鈴與維持喚醒 | [網頁控制台](web/README.md) | 是 |
-| 掃描廣播與讀取 GATT 服務 | [ble_scan.py](tools/ble_scan.py) 與 [ble_dump.py](tools/ble_dump.py) | 是 |
+| Preview photos, text cards, color swatches, and test patterns | [Web console](web/README.md) | No |
+| Generate a six-color PNG preview and a raw frame | [eink_convert.py](tools/eink_convert.py) | No |
+| Check XTE command frames, data pages, and the XTEK image format | [xte_protocol.py](tools/xte_protocol.py) | No |
+| Send an image over BLE to one of 12 slots | [Web console](web/README.md) or [send_photo.py](tools/send_photo.py) | Yes |
+| Display or delete an image, configure a slideshow, sync the clock, ring the tag, or keep it awake | [Web console](web/README.md) | Yes |
+| Scan for BLE advertisements and inspect GATT services | [ble_scan.py](tools/ble_scan.py) and [ble_dump.py](tools/ble_dump.py) | Yes |
 
-## 文件索引
+## Documentation
 
-| 主題 | 文件 |
+Start with the [studio guide](web/README.md), [sample images](assets/templates/README.md), [firmware tests](firmware/README.md) or [hardware plan](hardware/README.md). The detailed engineering notes below are in Traditional Chinese.
+
+| Topic | Chapters |
 | --- | --- |
-| 產品與硬體 | [01 產品全景](docs/01-product-overview.md) · [02 FCC 資料](docs/02-fcc-analysis.md) · [03 硬體分析與拆解](docs/03-hardware-reverse.md) |
-| 傳圖與顯示 | [04 BLE 協定與實測](docs/04-ble-protocol-reverse.md) · [05 E Ink Spectra 6 面板](docs/05-eink-spectra6.md) |
-| 尋物與 App | [06 Find My／Find Hub](docs/06-findmy-findhub.md) · [07 App 分析](docs/07-app-reverse.md) |
-| 自製與驗收 | [08 V1 規格](docs/08-openslidetag-v1-spec.md) · [09 BOM 與打樣](docs/09-bom-manufacturing.md) · [10 法律與智慧財產權](docs/10-legal-ip.md) · [11 測試計畫與結果](docs/11-test-plan.md) |
-| 韌體研究 | [12 OTA 韌體分析](docs/12-firmware-analysis.md) · [13 韌體深入分析](docs/13-firmware-deep-reverse.md) · [14 韌體功能線索](docs/14-firmware-treasures.md) |
-| 架構與模擬 | [15 FMNA 架構](docs/15-fmna-architecture.md) · [16 Unicorn 模擬進度](docs/16-emulation.md) |
+| Product and hardware | [01 Product overview](docs/01-product-overview.md) · [02 FCC filings](docs/02-fcc-analysis.md) · [03 Hardware analysis and teardown](docs/03-hardware-reverse.md) |
+| Image transfer and display | [04 BLE protocol and device tests](docs/04-ble-protocol-reverse.md) · [05 E Ink Spectra 6 display](docs/05-eink-spectra6.md) |
+| Item tracking and app analysis | [06 Find My and Find Hub](docs/06-findmy-findhub.md) · [07 App analysis](docs/07-app-reverse.md) |
+| Prototyping and testing | [08 V1 specifications](docs/08-openslidetag-v1-spec.md) · [09 Bill of materials and prototyping](docs/09-bom-manufacturing.md) · [10 Legal and intellectual property considerations](docs/10-legal-ip.md) · [11 Test plan and results](docs/11-test-plan.md) |
+| Firmware research | [12 OTA firmware analysis](docs/12-firmware-analysis.md) · [13 Firmware internals](docs/13-firmware-deep-reverse.md) · [14 Features inferred from firmware](docs/14-firmware-treasures.md) |
+| Architecture and emulation | [15 FMNA architecture](docs/15-fmna-architecture.md) · [16 Unicorn emulation progress](docs/16-emulation.md) |
 
-開始打樣前，可先看[硬體接線規劃](hardware/README.md)與[韌體模組介面](firmware/README.md)。
+## Help with device testing
 
-## 參與驗證
+We’re looking for clear photos of PCB markings, display labels, and the battery compartment, plus measurements of current draw in standby and during a display refresh. You can also help by documenting how BLE behavior changes before, during, and after pairing, or by sharing public links to internal photos from the FCC filing (FCC ID `2BXNB-STK01`).
 
-仍需要能辨識電路板絲印、面板標籤與電池倉結構的照片，以及待機與換圖電流量測。也歡迎補充未配對、配對中與已配對時的 BLE 行為差異，或提供 FCC 內部照片的公開來源（FCC ID `2BXNB-STK01`）。
+Read the [contributing guide](CONTRIBUTING.md), then use the [hardware test report form](https://github.com/hypery11/openslidetag/issues/new?template=hardware_report.yml) to share results with identifying details removed. Report security or privacy issues privately as described in the [security policy](SECURITY.md).
 
-請參考[貢獻指南](CONTRIBUTING.md)，用「實機驗證」表單分享已去識別化的結果。涉及安全或隱私的問題請依[安全政策](SECURITY.md)私下通報。
+## Clean-room development and certification
 
-## 與原廠的關係
+OpenSlideTag is independent of RETO Production, the maker of the KODAK SlideTag. We study how the tag works so we can develop compatible tools and firmware and publish hardware designs you can prototype yourself. Use these tools only on devices you own or have permission to test.
 
-本專案獨立研究 RETO Production 的 KODAK SlideTag，目標是開發可自行打樣的相容硬體、韌體與工具。請只在自有或獲授權的裝置上操作。自製設計採清潔室開發原則，不散布原廠韌體、App 反編譯碼或商標圖案。官方尋物網路的認證與替代方案見[第 06 章](docs/06-findmy-findhub.md)。
+Our clean-room approach is to write our own implementation from [protocol notes](docs/04-ble-protocol-reverse.md) and device observations. We haven’t had that process independently audited. We do not distribute the manufacturer’s firmware, decompiled app code, or trademarked artwork. [Chapter 06](docs/06-findmy-findhub.md) explains the certification requirements for Apple Find My and Google Find Hub and describes alternatives to both networks.
 
-## 授權
+## Licensing
 
-- 軟體與工具採用 [MIT](LICENSE)。
-- 適用的硬體設計另依 [CERN-OHL-S v2](LICENSE) 提供。
-- 文件採用 CC BY-SA 4.0。第三方商標不在授權範圍內。
+- Software and tools are available under the [MIT License](LICENSE).
+- Where applicable, hardware designs are also available under [CERN-OHL-S v2](LICENSE).
+- Documentation is licensed under CC BY-SA 4.0. These licenses do not cover third-party trademarks.

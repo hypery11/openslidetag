@@ -16,7 +16,7 @@
 .guide-home { gap: 9px; font-size: 1.25rem; font-weight: 720; letter-spacing: -.035em; }
 .guide nav { gap: 28px; font-size: .9375rem; font-weight: 550; }
 .guide nav a { padding-block: 10px; }
-.guide nav a:hover, .guide footer a, .instructions a { text-decoration: underline; }
+.guide nav a:hover, .instructions a { text-decoration: underline; }
 .guide p { color: #51555a; text-wrap: pretty; }
 .guide strong, .instructions a { color: var(--ink); }
 .guide p a:hover, .guide footer a:hover { color: #805400; }

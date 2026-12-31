@@ -1,59 +1,60 @@
-name: 錯誤回報
-description: 回報控制台、Python 工具、硬體或文件中可重現的問題。
+name: Bug report / 錯誤回報
+description: Report a reproducible issue with the editor, tools, hardware or docs. 回報可重現的問題。
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        若涉及未授權操作、個資外洩或其他安全風險，請依專案根目錄的 **SECURITY.md** 私下通報。
-        公開內容請移除裝置位址、序號、配對資料、位置和私人照片。
+        Please [report security concerns privately](https://github.com/hypery11/openslidetag/security/policy). Remove device addresses, serial numbers, pairing data, locations and private photos.
+
+        涉及安全或隱私請依安全政策私下通報。請移除裝置位址、序號、配對資料、位置和私人照片。
   - type: dropdown
     id: component
     attributes:
-      label: 受影響的部分
+      label: Affected component / 受影響的部分
       options:
-        - 網頁控制台
-        - Python 工具
-        - BLE 連線或傳圖
-        - 硬體或韌體
-        - 文件
-        - 其他
+        - Web studio / 網頁工作室
+        - Python tools / Python 工具
+        - BLE connection or transfer / 藍牙連線或傳圖
+        - Hardware or firmware / 硬體或韌體
+        - Documentation / 文件
+        - Other / 其他
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
-      label: 測試環境
-      description: 列出相關的專案版本或 commit、作業系統、瀏覽器或 Python 版本。若使用實機，請附型號、韌體版本及配對狀態。
-      placeholder: 例如 macOS、Chrome 版本、STK01、未配對。未知的欄位可註明不明。
+      label: Environment / 測試環境
+      description: Include the version or commit, OS, browser or Python version. For a tag, add the model, firmware and pairing state. 請附專案及系統版本、瀏覽器或 Python 版本、裝置型號、韌體及配對狀態。
+      placeholder: macOS, Chrome version, STK01, unpaired / macOS、Chrome 版本、STK01、未配對
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: 重現步驟
+      label: Steps to reproduce / 重現步驟
       placeholder: |
-        1. 啟動控制台，尚未連線。
-        2. 在「快速產生」選擇「六色塊」。
+        1. Open the studio without connecting a device. 開啟工作室，先不連線。
+        2. Select Patterns and then Six colors. 在「測試圖」選擇「六色塊」。
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: 預期結果
+      label: Expected behavior / 預期結果
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: 實際結果
-      description: 請描述畫面、錯誤訊息和發生頻率。若有實機，請分別說明程式回應與面板變化。
+      label: Actual behavior / 實際結果
+      description: Include the error message and frequency. Describe the software response and the physical display separately. 請附錯誤訊息與頻率，分別說明程式回應和面板變化。
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: 已去識別化的紀錄
-      description: 只貼出與問題有關的幾行。請勿上傳完整掃描結果或原始封包。
+      label: Redacted logs / 已去識別化的紀錄
+      description: Paste only relevant lines. Omit full scans and raw captures. 只貼相關片段，請勿上傳完整掃描結果或原始封包。
       render: text
